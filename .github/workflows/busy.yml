@@ -1,0 +1,27 @@
+# Publishes ONLY "busy or free right now" (and when that flips) from Parker's private calendar(s).
+# The calendar address lives in the repository secret CAL_ICS_URL and never appears in the site, the repo or the logs.
+# Event titles, places, attendees and times beyond the next flip are never written anywhere.
+name: Calendar status
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: busy, cancel-in-progress: true }
+jobs:
+  busy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet "icalendar==6.*" "recurring-ical-events==3.*"
+      - name: Work out busy / free and publish if it changed
+        env:
+          CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python tools/busy.py
