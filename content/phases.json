@@ -1,0 +1,33 @@
+{
+  "updated": "2026-12-02T00:00:00Z",
+  "phases": [
+    {
+      "id": "void",
+      "title": "Contact void",
+      "summary": "Intro, glass and the playable contact screen",
+      "status": "live",
+      "public": false
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "summary": "Security and aviation projects with write-ups",
+      "status": "planned",
+      "public": true
+    },
+    {
+      "id": "resume",
+      "title": "Résumé",
+      "summary": "Experience, education and certifications",
+      "status": "planned",
+      "public": true
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "summary": "GRC and cybersecurity study notes",
+      "status": "planned",
+      "public": false
+    }
+  ]
+}
