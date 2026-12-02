@@ -1,15 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-via="email">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
+  <!--META-->
   <title>Parker Black</title>
-  <meta name="description" content="Parker Black">
+  <meta name="description" content="Parker Black. Step into the void, throw the letters, smash the glass. Contact me. More coming soon.">
+  <link rel="canonical" href="https://parker.black/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parker Black">
+  <meta property="og:url" content="https://parker.black/">
+  <meta property="og:title" content="Parker Black">
+  <meta property="og:description" content="Step into the void, throw the letters, smash the glass. Contact me. More coming soon.">
+  <meta property="og:image" content="https://parker.black/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PARKER BLACK in heavy black type standing on a mirror floor in a white void">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Parker Black">
+  <meta name="twitter:description" content="Step into the void, throw the letters, smash the glass. Contact me. More coming soon.">
+  <meta name="twitter:image" content="https://parker.black/og-home.png">
+  <!--/META-->
   <meta name="referrer" content="no-referrer">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -1307,9 +1323,14 @@
       skipBtn.classList.remove("show"); replayBtn.classList.remove("show");
     }
     // the address is assembled here at runtime, so it never appears in the page source for scrapers
+    function via() {
+      var ok = ["email", "hello", "linkedin", "erau", "hotel"], v = document.documentElement.getAttribute("data-via") || "";
+      try { var q = new URLSearchParams(location.search).get("via"); if (q) v = q.toLowerCase(); } catch (e) {}
+      return ok.indexOf(v) >= 0 ? v : "email";
+    }
     function addr() {
       var p = ["kcalb", "rekrap"].map(function (x) { return x.split("").reverse().join(""); });
-      return String.fromCharCode(101, 109, 97, 105, 108) + "\u0040" + p[1] + "\u002e" + p[0];
+      return via() + "\u0040" + p[1] + "\u002e" + p[0];
     }
     var mailBuilt = false;
     function buildContact() {
@@ -2426,11 +2447,8 @@
       LOOK.x = clamp(e.gamma / 25, -1, 1); LOOK.y = clamp((e.beta - 45) / 25, -1, 1);
     }
     function listenTilt() {
-      try {
-        if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
-          DeviceOrientationEvent.requestPermission().then(function (r) { if (r === "granted") window.addEventListener("deviceorientation", onTilt); }).catch(function () {});
-        } else window.addEventListener("deviceorientation", onTilt);
-      } catch (e) {}
+      // never prompt: browsers that gate tilt behind a permission (iPhone) simply don't get it — the room still drifts on its own
+      try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function") window.addEventListener("deviceorientation", onTilt); } catch (e) {}
     }
 
     /* ---------- Sound toggle ---------- */
