@@ -14,11 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned to a commit
         with: { sparse-checkout: tools, persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5, pinned to a commit
         with: { python-version: "3.12" }
-      - run: pip install --quiet "icalendar==6.*" "recurring-ical-events==3.*"
+      # exact versions, wheels only, no surprise dependencies
+      - run: pip install --quiet --only-binary=:all: --no-deps icalendar==6.3.2 recurring-ical-events==3.8.2 x-wr-timezone==2.0.1 python-dateutil==2.9.0.post0 six==1.17.0 tzdata==2026.6 click==8.1.8
       - name: Work out busy / free and publish if it changed
         env:
           CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
