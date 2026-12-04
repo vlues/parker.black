@@ -1,0 +1,32 @@
+{
+ "designs": [
+  {
+   "id": "earth",
+   "name": "Earth",
+   "description": "A real, sun-lit Earth with live satellites, your cards floating on a draggable globe, and a Scattered view.",
+   "colorScheme": "dark",
+   "themeColor": "#000000",
+   "pages": {
+    "404.html": "d/earth.404.html",
+    "contact/index.html": "d/earth.contact.html",
+    "index.html": "d/earth.html",
+    "linkedin/index.html": "d/earth.linkedin.html"
+   },
+   "built": "fb30e4bfe2"
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "description": "Editorial and calm: big serif name, your status up top, and the same live cards laid out like a magazine. Light, fast, no 3D.",
+   "colorScheme": "light",
+   "themeColor": "#f4f1ea",
+   "pages": {
+    "404.html": "d/paper.404.html",
+    "contact/index.html": "d/paper.contact.html",
+    "index.html": "d/paper.html",
+    "linkedin/index.html": "d/paper.linkedin.html"
+   },
+   "built": "947f89b8e1"
+  }
+ ]
+}
