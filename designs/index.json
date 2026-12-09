@@ -1,6 +1,19 @@
 {
  "designs": [
   {
+   "id": "clay",
+   "name": "Clay",
+   "description": "Warm clay sculptures that morph between shapes (Text me, Connect, PB). Minimal home; the r\u00e9sum\u00e9 lives only on the LinkedIn page. Includes Text me, Connect and the LinkedIn hand-off.",
+   "colorScheme": "light",
+   "themeColor": "#E7DAC5",
+   "pages": {
+    "404.html": "d/clay.404.html",
+    "index.html": "d/clay.html",
+    "linkedin/index.html": "d/clay.linkedin.html"
+   },
+   "built": "98896ed8dc"
+  },
+  {
    "id": "earth",
    "name": "Earth",
    "description": "A real, sun-lit Earth with live satellites, your cards floating on a draggable globe, and a Scattered view.",
