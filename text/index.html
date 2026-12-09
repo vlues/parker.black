@@ -1243,14 +1243,14 @@ class Component extends DCLogic {
   chatSave() { try { sessionStorage.setItem('pb-clay-chat', JSON.stringify({ msgs: (this.state.msgs || []).slice(-60), asked: this._asked || [], sent: !!this.state.chatSent, stamp: this.state.chatStamp })); } catch (e) {} }
   chatAvail() {
     if (this._availAsked) return; this._availAsked = true;
-    try { fetch('https://live.parker.black/v1/avail', { credentials: 'omit' }).then((r) => r.ok ? r.json() : null).then((a) => { if (a && typeof a === 'object' && ('busy' in a || 'away' in a)) { this._avail = a; this.setState({ availAt: Date.now() }); } }).catch(() => {}); } catch (e) {}
+    try { fetch('https://live.parker.black/v1/avail', { credentials: 'omit' }).then((r) => r.ok ? r.json() : null).then((a) => { if (a && typeof a === 'object' && ('b' in a || 'busy' in a)) { this._avail = 'b' in a ? { busy: a.b === 1 || a.b === true, away: a.b === 2 || a.k === 'away' && !!a.b, n: a.n } : a; this.setState({ availAt: Date.now() }); } }).catch(() => {}); } catch (e) {}
   }
   chatPresence() {
     const a = this._avail, tm = (iso) => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     if (!a) return ['Usually replies within a day', ''];
     if (a.away) return ['Away today' + (a.n ? ' · back ' + new Date(a.n).toLocaleDateString([], { weekday: 'long' }) : ''), 'away'];
     if (a.busy) return ['Busy' + (a.n ? ' · free around ' + tm(a.n) : ''), 'busy'];
-    return ['Active now', 'on'];
+    return ['Available now', 'on'];
   }
   chatIntro() {
     this.chatAvail();
