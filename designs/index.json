@@ -12,7 +12,21 @@
     "index.html": "d/earth.html",
     "linkedin/index.html": "d/earth.linkedin.html"
    },
-   "built": "fb30e4bfe2"
+   "built": "91245ab7e4"
+  },
+  {
+   "id": "glass",
+   "name": "Liquid Glass",
+   "description": "Apple-style liquid glass over a slow aurora: real lens refraction on the menu and hero in Chrome, frosted glass everywhere else. Tuned to stay smooth on phones.",
+   "colorScheme": "dark",
+   "themeColor": "#0b1020",
+   "pages": {
+    "404.html": "d/glass.404.html",
+    "contact/index.html": "d/glass.contact.html",
+    "index.html": "d/glass.html",
+    "linkedin/index.html": "d/glass.linkedin.html"
+   },
+   "built": "11fe36783c"
   },
   {
    "id": "paper",
@@ -26,7 +40,7 @@
     "index.html": "d/paper.html",
     "linkedin/index.html": "d/paper.linkedin.html"
    },
-   "built": "947f89b8e1"
+   "built": "e8b231bd85"
   }
  ]
 }
