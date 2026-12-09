@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clay studies · Parker Black</title>
+<meta name="description" content="Parker Black: cybersecurity (governance, risk and compliance), built on U.S. Navy aviation operations.">
+<meta name="theme-color" content="#E7DAC5">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preload" href="../fonts/Arcilla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Arcilla';src:url('../fonts/Arcilla.woff2') format('woff2');font-display:swap}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+.pb-root{height:100vh;height:100dvh}
+@keyframes pbDrift{0%{background-color:#E7DAC5}25%{background-color:#C9683F}50%{background-color:#95A07F}75%{background-color:#B98B66}100%{background-color:#E7DAC5}}
+@keyframes pbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pbSpin{to{transform:rotate(360deg)}}
+.pb-anim .pb-drift{animation:pbDrift 64s ease-in-out infinite}
+.pb-layer{visibility:hidden;opacity:0;transition:opacity .8s ease,visibility 0s linear .8s}
+.pb-layer.is-on{visibility:visible;opacity:1;transition:opacity .8s ease,visibility 0s}
+.pb-r{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s ease,transform .6s ease,filter .5s ease}
+.pb-layer.is-on .pb-r{opacity:1;transform:none;filter:blur(0);transition:opacity 1s ease var(--d,0s),transform 1.2s cubic-bezier(.2,.8,.2,1) var(--d,0s),filter 1s ease var(--d,0s)}
+.pb-u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0% 1.5px no-repeat;transition:background-size .5s cubic-bezier(.2,.8,.2,1);padding:10px 0}
+.pb-u:hover{background-size:100% 1.5px}
+.pb-u:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.pb-stage:focus-visible{outline:2px solid #8E3F22;outline-offset:-6px}
+@keyframes pbPop{from{transform:scale(0.6) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pbDot{0%,60%,100%{transform:translateY(0);opacity:0.35}30%{transform:translateY(-4px);opacity:0.9}}
+.pb-bub{animation:pbPop .38s cubic-bezier(.3,1.5,.5,1) both;transform-origin:bottom}
+.pb-dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pbDot 1.2s ease-in-out infinite}
+.pb-dot:nth-child(2){animation-delay:.15s}.pb-dot:nth-child(3){animation-delay:.3s}
+.pb-noscroll{scrollbar-width:none}.pb-noscroll::-webkit-scrollbar{display:none}
+.pb-chip{transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s ease}.pb-chip:active{transform:scale(0.94)}
+.pb-chip:focus-visible,.pb-send:focus-visible,.pb-field:focus-visible,.pb-linkb:focus-visible{outline:2px solid #8E3F22;outline-offset:2px}
+@keyframes pbTile{0%,100%{transform:translateY(0) rotate(-0.5deg);border-radius:22px 27px 20px 25px}50%{transform:translateY(-5px) rotate(0.5deg);border-radius:27px 20px 26px 21px}}
+@keyframes pbSheen{0%,70%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+.pb-L-phone .pb-tile{border-top:0!important;padding:12px 14px!important;border-radius:22px;background:var(--pb-tile);box-shadow:inset -6px -8px 14px var(--pb-tile-sh),inset 5px 6px 10px var(--pb-tile-hi),0 10px 20px rgba(70,40,20,0.16);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s ease;pointer-events:auto}
+.pb-anim.pb-L-phone .pb-layer.is-on .pb-tile{animation:pbTile 7s ease-in-out infinite}
+.pb-anim.pb-L-phone .pb-layer.is-on .pb-tile:nth-of-type(2){animation-duration:8.2s;animation-delay:-2.6s}
+.pb-anim.pb-L-phone .pb-layer.is-on .pb-tile:nth-of-type(3){animation-duration:9.1s;animation-delay:-5.1s}
+.pb-L-phone .pb-tile{grid-template-columns:64px minmax(0,1fr)!important;gap:10px!important}
+.pb-L-phone .pb-tile:active{transform:scale(0.95) rotate(-1deg)!important;box-shadow:inset -3px -4px 8px var(--pb-tile-sh),inset 3px 4px 8px var(--pb-tile-hi),0 4px 8px rgba(70,40,20,0.14)}
+.pb-anim .pb-sheen{animation:pbSheen 7s ease-in-out 2s infinite}
+.pb-handle{display:block;width:100%;height:30px;margin:-6px 0 4px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none}
+.pb-handle:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:10px}
+@media (prefers-reduced-motion: reduce){.pb-anim *{animation:none!important}.pb-r{transition:opacity .3s!important;transform:none!important;filter:none!important}}
+</style>
+<style>html,body{background:#E7DAC5}#app{min-height:100vh}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="font-family:system-ui;padding:24px">Parker Black · <a href="mailto:email@parker.black">email@parker.black</a></p></noscript>
+<script type="module">
+import { h, render, Component as PreactComponent } from '../vendor/preact.module.js';
+const L = (s, p) => { let o = s; for (const k of p.split('.')) { if (o == null) return undefined; o = o[k]; } return o; };
+const S = (x) => (x == null ? '' : String(x));
+const tpl = (s) => h("div",{"class":("pb-root "+S(L(s,"motionClass"))+" "+S(L(s,"layCls"))),"onMouseMove":L(s,"onMove"),"onMouseLeave":L(s,"onLeave"),"onMouseDown":L(s,"onDown"),"onMouseUp":L(s,"onUp"),"onTouchStart":L(s,"onTouchDown"),"onTouchMove":L(s,"onTouch"),"onTouchEnd":L(s,"onTouchEnd"),"style":("position: relative; width: 100%; min-height: "+S(L(s,"minH"))+"; overflow: hidden; background-color: "+S(L(s,"bg"))+"; color: "+S(L(s,"ink"))+"; font-family: 'DM Sans', system-ui, sans-serif; transition: background-color 4s ease, color 4s ease; --pb-tile: "+S(L(s,"tileBg"))+"; --pb-tile-sh: "+S(L(s,"tileSh"))+"; --pb-tile-hi: "+S(L(s,"tileHi")))},h("div",{"class":"pb-drift","aria-hidden":"true","style":"position: absolute; inset: 0; opacity: 0.34; mix-blend-mode: soft-light; background-color: #E7DAC5; pointer-events: none"}),h("button",{"class":"pb-stage","type":"button","onClick":L(s,"onStage"),"aria-label":L(s,"stageLabel"),"style":"position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer"}),h("section",{"aria-label":"R\u00e9sum\u00e9","class":("pb-layer "+S(L(s,"resOn"))),"onPointerDown":L(s,"sheetDown"),"onPointerMove":L(s,"sheetMove"),"onPointerUp":L(s,"sheetUp"),"onPointerCancel":L(s,"sheetUp"),"style":("position: absolute; z-index: "+S(L(s,"resZ"))+"; left: "+S(L(s,"resLeft"))+"; top: "+S(L(s,"resTop"))+"; width: "+S(L(s,"resWidth"))+"; box-sizing: border-box; padding: "+S(L(s,"panelPad"))+"; border-radius: "+S(L(s,"panelRadius"))+"; overflow: hidden; touch-action: "+S(L(s,"sheetTouch"))+"; transition: top "+S(L(s,"sheetTr"))+", opacity .8s ease, visibility 0s; background: "+S(L(s,"panelBg"))+"; border: "+S(L(s,"panelBorder"))+"; box-shadow: "+S(L(s,"panelShadow"))+"; backdrop-filter: "+S(L(s,"panelBlur"))+"; -webkit-backdrop-filter: "+S(L(s,"panelBlur"))+"; pointer-events: "+S(L(s,"resPE")))},(L(s,"handleOn") ? [h("div",{"class":"pb-sheen","aria-hidden":"true","style":"position: absolute; top: 0; left: 0; width: 35%; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.28), rgba(255,255,255,0)); pointer-events: none; transform: translateX(-130%)"}),h("button",{"class":"pb-handle","type":"button","onClick":L(s,"toggleSheet"),"aria-label":L(s,"handleLabel")},h("span",{"aria-hidden":"true","style":("display: block; width: 44px; height: 5px; margin: 0 auto; border-radius: 3px; background: "+S(L(s,"muted"))+"; opacity: 0.55")}))] : null),h("p",{"class":"pb-r","style":("--d: .1s; margin: 0 0 10px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: "+S(L(s,"muted")))},(S(L(s,"eyebrow")))),h("h2",{"class":"pb-r","style":("--d: .2s; margin: 0; font-family: Arcilla, 'Times New Roman', serif; font-weight: 400; font-size: "+S(L(s,"h2Size"))+"; line-height: 1")},"Parker ",h("span",{"style":("color: "+S(L(s,"accent")))},"Black")),h("p",{"class":"pb-r","style":("--d: .35s; margin: "+S(L(s,"gap"))+" 0 0; max-width: 460px; font-size: "+S(L(s,"goalSize"))+"; line-height: 1.4; color: "+S(L(s,"ink")))},"Working toward a career in aviation cybersecurity compliance."),h("p",{"class":"pb-r","style":("--d: .45s; margin: 10px 0 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: "+S(L(s,"muted")))},"Based in Spain \u00b7 Open to roles across Europe"),h("div",{"style":("display: flex; flex-direction: column; gap: "+S(L(s,"rowGap"))+"; margin-top: "+S(L(s,"gap"))+"; max-width: "+S(L(s,"rowMax")))},h("div",{"class":"pb-r pb-tile","style":("--d: .6s; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-top: 12px; border-top: 1px solid "+S(L(s,"rule")))},h("span",{"style":("font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: "+S(L(s,"muted"))+"; padding-top: 4px")},"Now"),h("span",{},h("span",{"style":("display: block; font-size: "+S(L(s,"titleSize"))+"; font-weight: 500")},"Emergency 911 dispatcher"),h("span",{"style":("display: "+S(L(s,"detailDisp"))+"; margin-top: 2px; font-size: 14px; line-height: 1.5; color: "+S(L(s,"muted")))},"U.S. Navy. Calm decisions under pressure."))),h("div",{"class":"pb-r pb-tile","style":("--d: .72s; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-top: 12px; border-top: 1px solid "+S(L(s,"rule")))},h("span",{"style":("font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: "+S(L(s,"muted"))+"; padding-top: 4px")},"Before"),h("span",{},h("span",{"style":("display: block; font-size: "+S(L(s,"titleSize"))+"; font-weight: 500")},"Aviation operations"),h("span",{"style":("display: "+S(L(s,"detailDisp"))+"; margin-top: 2px; font-size: 14px; line-height: 1.5; color: "+S(L(s,"muted")))},"U.S. Navy flight deck handling and inventory management, across deployments."))),h("div",{"class":"pb-r pb-tile","style":("--d: .84s; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-top: 12px; border-top: 1px solid "+S(L(s,"rule")))},h("span",{"style":("font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: "+S(L(s,"muted"))+"; padding-top: 4px")},"Studying"),h("span",{},h("span",{"style":("display: block; font-size: "+S(L(s,"titleSize"))+"; font-weight: 500")},"B.S. Technical Management"),h("span",{"style":("display: "+S(L(s,"detailDisp"))+"; margin-top: 2px; font-size: 14px; line-height: 1.5; color: "+S(L(s,"muted")))},"Business Cybersecurity track, Embry-Riddle Worldwide. In progress.")))),h("p",{"class":"pb-r","style":("--d: 1s; margin: "+S(L(s,"gap"))+" 0 0; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; pointer-events: auto")},h("a",{"class":"pb-u","href":"https://www.linkedin.com/in/parker-black-grc/","target":"_blank","rel":"noopener"},"LinkedIn \u2197"),h("a",{"class":"pb-u","href":"mailto:email@parker.black"},"email@parker.black"),h("a",{"class":"pb-u","href":"../text/"},"Text me"))),(L(s,"hingeOn") ? [h("div",{"aria-hidden":"true","style":("position: absolute; z-index: 6; "+S(L(s,"hingeStyle"))+"; background: #1E1611; pointer-events: none")})] : null),h("canvas",{"ref":L(s,"setCanvas"),"aria-hidden":"true","style":"position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none"}),h("main",{"class":("pb-layer "+S(L(s,"introOn"))),"style":("position: absolute; z-index: 4; left: "+S(L(s,"padX"))+"; top: "+S(L(s,"introTop"))+"; right: "+S(L(s,"introRight"))+"; max-width: "+S(L(s,"introMax"))+"; pointer-events: none")},h("p",{"class":"pb-r","style":("--d: 1.30s; margin: 0 0 16px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: "+S(L(s,"muted")))},(S(L(s,"eyebrow")))),h("h1",{"class":"pb-r","style":("--d: 1.45s; margin: 0; font-family: Arcilla, 'Times New Roman', serif; font-weight: 400; font-size: "+S(L(s,"h1Size"))+"; line-height: 1")},"Parker ",h("span",{"style":("color: "+S(L(s,"accent")))},"Black")),h("p",{"class":"pb-r","style":("--d: 1.65s; margin: 20px 0 0; max-width: 420px; font-size: "+S(L(s,"subSize"))+"; line-height: 1.55; color: "+S(L(s,"muted")))},(S(L(s,"sub")))),h("p",{"class":"pb-r","style":"--d: 1.85s; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 17px; pointer-events: auto"},h("a",{"class":"pb-u","href":"https://www.linkedin.com/in/parker-black-grc/","target":"_blank","rel":"noopener"},"LinkedIn \u2197"),h("a",{"class":"pb-u","href":"mailto:email@parker.black"},"email@parker.black"),h("a",{"class":"pb-u","href":"../text/"},"Text me"))),(L(s,"isProfile") ? [h("div",{"class":("pb-layer "+S(L(s,"profOn"))),"style":"position: absolute; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"},h("article",{"class":"pb-noscroll","aria-label":"Parker Black, professional profile","style":("position: relative; width: "+S(L(s,"profW"))+"; height: "+S(L(s,"profH"))+"; border-radius: "+S(L(s,"profR"))+"; overflow-y: auto; pointer-events: auto; background: "+S(L(s,"profBg"))+"; backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%); box-shadow: "+S(L(s,"profShadow")))},h("div",{"aria-hidden":"true","style":"position: relative; height: 150px; overflow: hidden; background: radial-gradient(60% 120% at 18% 30%, #E9A27F 0%, rgba(233,162,127,0) 70%), radial-gradient(50% 110% at 70% 70%, #9FAE8C 0%, rgba(159,174,140,0) 70%), radial-gradient(40% 90% at 92% 20%, #EBC88F 0%, rgba(235,200,143,0) 70%), #CC8A63"},h("div",{"class":"pb-sheen","style":"position: absolute; top: 0; left: 0; width: 35%; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.35), rgba(255,255,255,0)); transform: translateX(-130%)"})),h("div",{"style":"padding: 0 22px 26px"},h("div",{"aria-hidden":"true","style":("position: relative; z-index: 1; width: 104px; height: 104px; margin-top: -52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 32% 28%, #EDAA86 0%, #B4552F 72%); box-shadow: 0 0 0 5px "+S(L(s,"bg"))+", inset -6px -9px 14px rgba(70,25,8,0.3), inset 5px 6px 12px rgba(255,220,200,0.55), 0 10px 24px rgba(110,50,20,0.3); font-family: Arcilla, Georgia, serif; font-size: 40px; color: #FFF8EE")},"PB"),h("h2",{"style":"margin: 14px 0 0; font-family: Arcilla, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"},"Parker ",h("span",{"style":("color: "+S(L(s,"accent")))},"Black")),h("p",{"style":"margin: 8px 0 0; font-size: 16px; line-height: 1.45"},"Cybersecurity in the making \u00b7 U.S. Navy \u00b7 Aviation operations"),h("p",{"style":("margin: 6px 0 0; font-size: 13px; color: "+S(L(s,"muted")))},"Spain \u00b7 Open to roles across Europe"),h("div",{"style":"display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px"},h("a",{"class":"pb-chip","href":"https://www.linkedin.com/in/parker-black-grc/","target":"_blank","rel":"noopener","style":"display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 22px; text-decoration: none; background: radial-gradient(circle at 30% 25%, #D98159 0%, #B4552F 72%); color: #FFF8EE; font-size: 15px; font-weight: 500; box-shadow: inset -3px -5px 9px rgba(70,25,8,0.3), inset 3px 4px 8px rgba(255,220,200,0.5), 0 6px 14px rgba(140,60,25,0.25)"},h("svg",{"aria-hidden":"true","width":"16","height":"16","viewBox":"0 0 24 24","fill":"none","stroke":"#FFF8EE","stroke-width":"2.2","stroke-linecap":"round","stroke-linejoin":"round"},h("path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}),h("circle",{"cx":"9","cy":"7","r":"4"}),h("path",{"d":"M19 8v6M22 11h-6"})),"Connect on LinkedIn \u2197"),h("a",{"class":"pb-chip","href":"mailto:email@parker.black","style":("display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; text-decoration: none; border: 1px solid "+S(L(s,"rule"))+"; background: "+S(L(s,"cardBg"))+"; color: "+S(L(s,"ink"))+"; font-size: 15px")},"Message")),h("div",{"class":"pb-noscroll","role":"tablist","aria-label":"Profile sections","style":("display: flex; gap: 4px; margin-top: 24px; padding: 5px; border-radius: 24px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; overflow-x: auto")},((L(s,"ptabs"))||[]).map((it,ix)=>{const s0=s;{const s=Object.assign({},s0,{"t":it,$index:ix});return [h("button",{"class":"pb-chip","type":"button","role":"tab","aria-selected":L(s,"t.sel"),"onClick":L(s,"t.pick"),"style":("flex: 1 0 auto; min-height: 38px; padding: 0 "+S(L(s,"tabPad"))+"; border: 0; border-radius: 19px; background: "+S(L(s,"t.bg"))+"; color: "+S(L(s,"t.fg"))+"; box-shadow: "+S(L(s,"t.sh"))+"; font: inherit; font-size: "+S(L(s,"tabFont"))+"; cursor: pointer")},(S(L(s,"t.label"))))];}})),h("div",{"role":"tabpanel","style":"margin-top: 18px"},(L(s,"tabAbout") ? [h("div",{"class":"pb-bub","style":("padding: 18px; border-radius: 22px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 15px; line-height: 1.6")},"I keep calm when things move fast. Years on a U.S. Navy flight deck, then emergency 911 dispatch, and now business cybersecurity, aimed at aviation security compliance. I also build small, careful web tools.")] : null),(L(s,"tabExp") ? [h("div",{"class":"pb-bub","style":"display: flex; flex-direction: column; gap: 12px"},h("div",{"style":("display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 22px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule")))},h("span",{"aria-hidden":"true","style":"width: 44px; height: 44px; border-radius: 14px; background: radial-gradient(circle at 32% 28%, #EBC88F, #C49050 72%); box-shadow: inset -3px -4px 8px rgba(80,45,10,0.25), inset 2px 3px 6px rgba(255,245,220,0.6)"}),h("span",{},h("span",{"style":"display: block; font-size: 16px; font-weight: 500"},"Emergency 911 dispatcher"),h("span",{"style":("display: block; margin-top: 2px; font-size: 14px; color: "+S(L(s,"muted")))},"U.S. Navy \u00b7 Now"),h("span",{"style":"display: block; margin-top: 6px; font-size: 14px; line-height: 1.5"},"Calm decisions under pressure, every shift."))),h("div",{"style":("display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 22px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule")))},h("span",{"aria-hidden":"true","style":"width: 44px; height: 44px; border-radius: 14px; background: radial-gradient(circle at 32% 28%, #C9CFB4, #8A9475 72%); box-shadow: inset -3px -4px 8px rgba(30,40,20,0.25), inset 2px 3px 6px rgba(255,255,240,0.55)"}),h("span",{},h("span",{"style":"display: block; font-size: 16px; font-weight: 500"},"Aviation operations"),h("span",{"style":("display: block; margin-top: 2px; font-size: 14px; color: "+S(L(s,"muted")))},"U.S. Navy \u00b7 Before"),h("span",{"style":"display: block; margin-top: 6px; font-size: 14px; line-height: 1.5"},"Flight deck handling and inventory management, across deployments."))))] : null),(L(s,"tabEdu") ? [h("div",{"class":"pb-bub","style":("display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 22px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule")))},h("span",{"aria-hidden":"true","style":"width: 44px; height: 44px; border-radius: 14px; background: radial-gradient(circle at 32% 28%, #EDAA86, #A85A3A 72%); box-shadow: inset -3px -4px 8px rgba(70,25,8,0.25), inset 2px 3px 6px rgba(255,220,200,0.5)"}),h("span",{},h("span",{"style":"display: block; font-size: 16px; font-weight: 500"},"B.S. Technical Management"),h("span",{"style":("display: block; margin-top: 2px; font-size: 14px; color: "+S(L(s,"muted")))},"Embry-Riddle Worldwide \u00b7 In progress"),h("span",{"style":"display: block; margin-top: 6px; font-size: 14px; line-height: 1.5"},"Business Cybersecurity track.")))] : null),(L(s,"tabSkills") ? [h("div",{"class":"pb-bub","style":"display: flex; flex-wrap: wrap; gap: 8px"},h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"Business cybersecurity"),h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"Flight deck operations"),h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"Emergency dispatch"),h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"Forensics & computer systems"),h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"Inventory management"),h("span",{"style":("padding: 9px 14px; border-radius: 18px; background: "+S(L(s,"cardBg"))+"; border: 1px solid "+S(L(s,"rule"))+"; font-size: 14px")},"React prototypes"))] : null)),h("p",{"style":("margin: 22px 0 0; font-size: 13px; line-height: 1.5; color: "+S(L(s,"muted")))},"The full profile, with posts and recommendations, lives on LinkedIn."))))] : null),(L(s,"isMsgs") ? [h("div",{"class":("pb-layer "+S(L(s,"chatOn"))),"style":"position: absolute; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none"},h("div",{"style":("position: relative; width: "+S(L(s,"chatW"))+"; height: "+S(L(s,"chatH"))+"; border-radius: "+S(L(s,"chatR"))+"; overflow: hidden; display: flex; flex-direction: column; pointer-events: auto; background: "+S(L(s,"chatBg"))+"; backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%); box-shadow: "+S(L(s,"chatShadow")))},h("div",{"style":("display: flex; flex-direction: column; align-items: center; gap: 4px; padding: "+S(L(s,"chatHeadPad"))+" 16px 10px; background: "+S(L(s,"chatHeadBg"))+"; border-bottom: 1px solid "+S(L(s,"rule")))},h("div",{"aria-hidden":"true","style":"width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 32% 28%, #EDAA86 0%, #B4552F 72%); box-shadow: inset -4px -6px 10px rgba(70,25,8,0.3), inset 3px 4px 8px rgba(255,220,200,0.55), 0 4px 10px rgba(110,50,20,0.25); font-family: Arcilla, Georgia, serif; font-size: 22px; color: #FFF8EE"},"PB"),h("h2",{"style":"margin: 4px 0 0; font-size: 15px; font-weight: 500"},"Parker Black"),h("p",{"style":("margin: 0; font-size: 12px; color: "+S(L(s,"muted"))+"; text-align: center")},"Automatic replies \u00b7 one tap sends it to my inbox")),h("div",{"class":"pb-noscroll","ref":L(s,"setThread"),"role":"log","aria-live":"polite","aria-label":"Messages","style":"flex: 1; overflow-y: auto; padding: 14px 12px 8px; display: flex; flex-direction: column; gap: 4px"},h("p",{"style":("margin: 2px 0 10px; text-align: center; font-size: 11px; letter-spacing: 0.02em; color: "+S(L(s,"muted")))},(S(L(s,"chatStamp")))),((L(s,"msgsList"))||[]).map((it,ix)=>{const s0=s;{const s=Object.assign({},s0,{"m":it,$index:ix});return [h("div",{"style":("display: flex; flex-direction: column; align-items: "+S(L(s,"m.align"))+"; margin-top: "+S(L(s,"m.gapTop")))},(L(s,"m.isText") ? [h("div",{"class":"pb-bub","style":("max-width: 78%; padding: 9px 14px; border-radius: "+S(L(s,"m.radius"))+"; background: "+S(L(s,"m.bg"))+"; color: "+S(L(s,"m.fg"))+"; box-shadow: "+S(L(s,"m.sh"))+"; font-size: 15px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere")},(S(L(s,"m.text"))))] : null),(L(s,"m.isLink") ? [h("a",{"class":"pb-bub pb-linkb","href":L(s,"m.href"),"style":"display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; text-decoration: none; background: radial-gradient(circle at 30% 25%, #E19A6C 0%, #B4552F 75%); color: #FFF8EE; font-size: 15px; font-weight: 500; box-shadow: inset -3px -5px 9px rgba(70,25,8,0.3), inset 3px 4px 8px rgba(255,220,200,0.5), 0 6px 14px rgba(140,60,25,0.28)"},(S(L(s,"m.text"))))] : null),(L(s,"m.hasReceipt") ? [h("span",{"style":("margin: 3px 6px 0; font-size: 11px; color: "+S(L(s,"muted")))},(S(L(s,"m.receipt"))))] : null))];}}),(L(s,"typing") ? [h("div",{"class":"pb-bub","aria-label":"Parker is typing","style":("align-self: flex-start; display: flex; gap: 4px; margin-top: 6px; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: "+S(L(s,"themBg"))+"; color: "+S(L(s,"muted")))},h("span",{"class":"pb-dot"}),h("span",{"class":"pb-dot"}),h("span",{"class":"pb-dot"}))] : null)),(L(s,"showQuick") ? [h("div",{"style":"display: flex; gap: 8px; padding: 2px 12px 8px; overflow-x: auto"},((L(s,"quick"))||[]).map((it,ix)=>{const s0=s;{const s=Object.assign({},s0,{"q":it,$index:ix});return [h("button",{"class":"pb-chip","type":"button","onClick":L(s,"q.pick"),"style":("flex: none; min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid "+S(L(s,"rule"))+"; background: rgba(255,255,255,0.28); color: "+S(L(s,"ink"))+"; font: inherit; font-size: 14px; cursor: pointer")},(S(L(s,"q.label"))))];}}))] : null),h("form",{"onSubmit":L(s,"onSend"),"style":("display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 10px "+S(L(s,"chatBottomPad"))+"; border-top: 1px solid "+S(L(s,"rule")))},h("label",{"for":"pb-msg","style":"position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap"},"Message to Parker"),h("input",{"class":"pb-field","id":"pb-msg","type":"text","value":L(s,"draft"),"onInput":L(s,"onDraft"),"placeholder":"Message","autocomplete":"off","style":("flex: 1; min-width: 0; min-height: 42px; padding: 0 16px; border-radius: 21px; border: 1px solid "+S(L(s,"rule"))+"; background: "+S(L(s,"inputBg"))+"; color: "+S(L(s,"ink"))+"; font: inherit; font-size: 16px")}),h("button",{"class":"pb-send","type":"submit","aria-label":"Send message","style":("flex: none; width: 42px; height: 42px; border-radius: 50%; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: "+S(L(s,"sendOp"))+"; background: radial-gradient(circle at 30% 25%, #D98159 0%, #B4552F 70%); box-shadow: inset -3px -4px 8px rgba(70,25,8,0.3), inset 2px 3px 6px rgba(255,220,200,0.5); transition: opacity .2s ease")},h("svg",{"aria-hidden":"true","width":"18","height":"18","viewBox":"0 0 24 24","fill":"none","stroke":"#FFF8EE","stroke-width":"2.4","stroke-linecap":"round","stroke-linejoin":"round"},h("path",{"d":"M12 19V5M5 12l7-7 7 7"}))))))] : null),(L(s,"isGallery") ? [h("header",{"class":("pb-layer "+S(L(s,"galOn"))),"style":("position: absolute; z-index: 4; left: "+S(L(s,"galLeft"))+"; right: "+S(L(s,"galRight"))+"; top: 5%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; pointer-events: none")},h("span",{"class":"pb-r","style":("--d: .2s; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: "+S(L(s,"muted")))},"Clay studies"),h("span",{"class":"pb-r","style":("--d: .3s; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: "+S(L(s,"muted")))},(S(L(s,"gNum"))+" / "+S(L(s,"gTotal"))+" \u00b7 "+S(L(s,"gTitle"))))),h("footer",{"class":("pb-layer "+S(L(s,"galOn"))),"style":("position: absolute; z-index: 4; left: "+S(L(s,"galLeft"))+"; right: "+S(L(s,"galRight"))+"; bottom: 5%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; pointer-events: none")},h("p",{"class":"pb-r","style":("--d: .4s; margin: 0; font-family: Arcilla, 'Times New Roman', serif; font-size: "+S(L(s,"galH1"))+"; line-height: 1")},"Parker ",h("span",{"style":("color: "+S(L(s,"accent")))},"Black")),h("p",{"class":"pb-r","style":"--d: .55s; margin: 0; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; pointer-events: auto"},h("a",{"class":"pb-u","href":"https://www.linkedin.com/in/parker-black-grc/","target":"_blank","rel":"noopener"},"LinkedIn \u2197"),h("a",{"class":"pb-u","href":"mailto:email@parker.black"},"email@parker.black"),h("a",{"class":"pb-u","href":"../text/"},"Text me")))] : null));
+class DCLogic extends PreactComponent { render() { return tpl(this.renderVals ? this.renderVals() : {}); } }
+var PB_VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+var PB_FS = [
+'precision highp float;',
+'uniform vec2 uRes;uniform float uTime;uniform float uDpr;uniform vec4 uB[16];uniform vec3 uC[16];uniform float uFlood;uniform float uReveal;uniform vec3 uFloodC;uniform vec4 uLens;uniform vec3 uBg;uniform vec4 uG[5];uniform vec3 uGC[5];uniform vec4 uWash;uniform vec4 uAmb;uniform vec4 uFx;uniform float uAur;uniform vec2 uCen;uniform sampler2D uTex;uniform vec4 uTR;uniform vec2 uTA;uniform vec3 uTextC;uniform sampler2D uIcon;uniform vec4 uIR;uniform float uIA;uniform vec3 uIconC;uniform vec3 uLd;uniform vec4 uVf;uniform vec4 uRip;uniform vec2 uPar;uniform vec4 uBB;',
+'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
+'float fbm(vec2 p){return 0.55*noise(p)+0.3*noise(p*2.1+7.3)+0.15*noise(p*4.3+1.7);}',
+'void main(){',
+' vec2 pc0=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;',
+' vec2 dL=pc0-uLens.xy;float lr=max(uLens.z,1.0);float dl=length(dL)/lr;',
+' float lensOn=uLens.w*(1.0-smoothstep(0.975,1.0,dl));',
+' float z=sqrt(max(0.0,1.0-dl*dl));',
+' vec2 pc=pc0;',
+' if(lensOn>0.001){pc=uLens.xy+dL*(0.58+0.42*z);}',
+' float fb=0.0;vec3 bcol=vec3(0.0);vec2 bgr=vec2(0.0);',
+' vec2 pcb=pc+uPar*0.6;',
+' for(int i=0;i<5;i++){vec4 b=uG[i];vec2 r=max(b.zw,vec2(1.0));vec2 d=pcb-b.xy;vec2 q=d/r;float w=exp(-dot(q,q)*1.2);fb+=w;bcol+=uGC[i]*w;bgr+=w*(-2.4)*d/(r*r);}',
+' bcol/=max(fb,0.0001);',
+' float bA=smoothstep(0.26,0.52,fb+(noise(pc*0.004+uTime*0.03)-0.5)*0.08)*0.2;',
+' vec3 bn=normalize(vec3(-bgr*70.0,1.0));float bdf=0.9+0.2*dot(bn,normalize(vec3(-0.45,-0.55,0.75)));',
+' vec3 bgP=uWash.rgb*uWash.a;float bgA=uWash.a;',
+' bgP=bcol*bdf*bA+bgP*(1.0-bA);bgA=bA+bgA*(1.0-bA);',
+' float rd=length(pc-uRip.xy);float rt=uRip.z*460.0;float rq=(rd-rt)/22.0;float ring=exp(-rq*rq)*(1.0-uRip.z)*uRip.w;',
+' vec2 pe=uCen+(pc-uCen+uPar+normalize(pc-uRip.xy+0.001)*ring*16.0)/2.3;float fe2=0.0;vec3 ec=vec3(0.0);',
+' if(pe.x>uBB.x&&pe.x<uBB.z&&pe.y>uBB.y&&pe.y<uBB.w){for(int i=0;i<8;i++){vec4 b=uB[i*2];vec2 r=max(b.zw,vec2(0.5))*1.25;vec2 q=(pe-b.xy)/r;float w=exp(-dot(q,q)*1.2);fe2+=w;ec+=uC[i*2]*w;}}',
+' ec/=max(fe2,0.0001);float eA=smoothstep(0.1,0.55,fe2+(noise(pc*0.003+uTime*0.05)-0.5)*0.1)*0.26;vec3 ecol=mix(uBg,ec,0.6)*(0.96+0.06*sin(fe2*9.0));',
+' bgP=ecol*eA+bgP*(1.0-eA);bgA=eA+bgA*(1.0-eA);',
+' float rA=ring*0.22;bgP=vec3(1.0,0.96,0.9)*rA+bgP*(1.0-rA);bgA=rA+bgA*(1.0-rA);',
+' vec2 scr=uRes/uDpr;vec3 ambC=vec3(0.0);float ambA=0.0;',
+' if(uAmb.x>0.01){vec2 src=vec2(-0.15,-0.25)*scr;vec2 dv=pc-src;float an=atan(dv.y,dv.x);float ry=pow(0.5+0.5*sin(an*38.0+uTime*0.25+noise(vec2(an*9.0,uTime*0.1))*3.0),6.0);float v=ry*(1.0-smoothstep(0.0,1.3,length(dv)/length(scr)))*0.1*uAmb.x;ambC+=vec3(1.0,0.95,0.85)*v;ambA+=v;}',
+' if(uAmb.y>0.01){vec2 q=pc+vec2(sin(uTime*0.2)*20.0,uTime*14.0);vec2 cl=floor(q/70.0);vec2 lp=fract(q/70.0)*70.0;vec2 ct=vec2(hash(cl),hash(cl+7.1))*70.0;float v=smoothstep(2.4,0.0,length(lp-ct))*step(0.62,hash(cl+3.3))*(0.5+0.5*sin(uTime*2.0+hash(cl)*30.0))*0.55*uAmb.y;ambC+=vec3(1.0,0.96,0.88)*v;ambA+=v;}',
+' if(uAmb.z>0.01){vec2 dv=pc-uCen;float r=length(dv);float an=atan(dv.y,dv.x)*24.0/6.2832*6.0;float id=floor(an);float ph=fract(r*0.0025-uTime*0.35+hash(vec2(id,1.0)));float v=step(0.7,hash(vec2(id,3.0)))*smoothstep(0.0,0.08,ph)*smoothstep(0.3,0.08,ph)*smoothstep(60.0,240.0,r)*(1.0-abs(fract(an)-0.5)*1.9)*0.13*uAmb.z;ambC+=vec3(1.0,0.95,0.88)*v;ambA+=v;}',
+' if(uAmb.w>0.01){float yb=pc.y/scr.y;float sp=noise(vec2(pc.x*0.06,pc.y*0.25)+vec2(uTime*0.8,0.0));float v=smoothstep(0.8,0.95,sp)*smoothstep(0.78,0.95,yb)*0.4*uAmb.w;ambC+=vec3(1.0,0.97,0.9)*v;ambA+=v;}',
+' if(uFx.w>0.01){vec2 dv=pc-uFx.xy;float an=atan(dv.y,dv.x);float da=abs(mod(an-uFx.z+3.14159,6.28318)-3.14159);float v=(1.0-smoothstep(0.03,0.17,da))*(1.0-smoothstep(0.0,1500.0,length(dv)))*smoothstep(8.0,40.0,length(dv))*0.3*uFx.w;ambC+=vec3(1.0,0.93,0.78)*v;ambA+=v;}',
+' if(uAur>0.01){float x=pc.x;float yc=scr.y*0.2+sin(x*0.004+uTime*0.35)*scr.y*0.05+noise(vec2(x*0.003,uTime*0.15))*scr.y*0.08;float bq=(pc.y-yc)/(scr.y*0.065);float band=exp(-bq*bq);float cur=0.6+0.4*sin(x*0.02+uTime*1.3+noise(vec2(x*0.01,uTime*0.3))*4.0);vec3 ac=mix(vec3(0.62,0.76,0.6),vec3(0.96,0.74,0.52),0.5+0.5*sin(x*0.003+uTime*0.2));float v=band*cur*0.34*uAur*smoothstep(uCen.x-560.0,uCen.x-260.0,x);ambC+=ac*v;ambA+=v;}',
+' ambA=clamp(ambA,0.0,0.6);bgP=ambC+bgP*(1.0-ambA);bgA=ambA+bgA*(1.0-ambA);',
+' float pg=hash(floor(pc*0.8)+0.37);float pgA=0.04*abs(pg-0.5)*2.0;bgP=vec3(step(0.5,pg))*pgA+bgP*(1.0-pgA);bgA=pgA+bgA*(1.0-pgA);',
+' float f=0.0;vec3 col=vec3(0.0);vec2 g=vec2(0.0);',
+' if(pc.x>uBB.x&&pc.x<uBB.z&&pc.y>uBB.y&&pc.y<uBB.w){for(int i=0;i<16;i++){vec4 b=uB[i];vec2 r=max(b.zw,vec2(0.5));vec2 d=pc-b.xy;vec2 q=d/r;float w=exp(-dot(q,q)*1.4);f+=w;col+=uC[i]*w;g+=w*(-2.8)*d/(r*r);}}',
+' if(uTA.x>0.001){vec2 tuv=(pc-uTR.xy)/uTR.zw;if(tuv.x>0.0&&tuv.x<1.0&&tuv.y>0.0&&tuv.y<1.0){float px=2.0/2048.0,py=2.0/256.0;float tm=texture2D(uTex,tuv).a;float gx=(texture2D(uTex,tuv+vec2(px,0.0)).a-texture2D(uTex,tuv-vec2(px,0.0)).a)/(2.0*px*uTR.z);float gy=(texture2D(uTex,tuv+vec2(0.0,py)).a-texture2D(uTex,tuv-vec2(0.0,py)).a)/(2.0*py*uTR.w);float rv=(1.0-smoothstep(uTA.y-0.05,uTA.y,tuv.x))*uTA.x;float k=1.35*rv;f+=tm*k;col+=uTextC*tm*k;g+=vec2(gx,gy)*k*1.6;}}',
+' if(uIA>0.001){vec2 iuv=(pc-uIR.xy)/uIR.z+0.5;if(iuv.x>0.0&&iuv.x<1.0&&iuv.y>0.0&&iuv.y<1.0){float st=2.0/512.0;float im=texture2D(uIcon,iuv).a;float igx=(texture2D(uIcon,iuv+vec2(st,0.0)).a-texture2D(uIcon,iuv-vec2(st,0.0)).a)/(2.0*st*uIR.z);float igy=(texture2D(uIcon,iuv+vec2(0.0,st)).a-texture2D(uIcon,iuv-vec2(0.0,st)).a)/(2.0*st*uIR.z);float k=1.45*uIA;f+=im*k;col+=uIconC*im*k;g+=vec2(igx,igy)*k*2.2;}}',
+' col/=max(f,0.0001);',
+' f+=(noise(pc*0.006+uTime*0.07)-0.5)*0.14;',
+' float T=0.42;',
+' float m=0.0;',
+' if(uFlood>0.001){float rub=0.6*fbm(pc*0.0035+3.1)+0.4*(0.5+0.5*sin((pc.x*0.55+pc.y)*0.013+fbm(pc*0.005)*5.0));m=smoothstep(uReveal-0.06,uReveal+0.06,rub)*uFlood;}',
+' float fe=max(f,m*1.6);',
+' float a=smoothstep(T-0.035,T+0.035,fe);',
+' float halo=smoothstep(0.08,T,fe)*(1.0-a)*0.13;',
+' float lsh=(1.0-smoothstep(1.0,1.4,length(dL-vec2(0.0,lr*0.2))/lr))*(1.0-lensOn)*0.15*uLens.w;',
+' if(a<0.003&&halo<0.003&&lensOn<0.001&&lsh<0.003){gl_FragColor=vec4(bgP,bgA);return;}',
+' vec3 base=mix(uFloodC,col,clamp(f*1.6,0.0,1.0));',
+' float mb=sin((pc.x*0.7+pc.y)*0.017+fbm(pc*0.007+3.0)*5.5+uTime*0.05);',
+' base*=0.93+0.08*mb;base=mix(base,min(base*1.14+0.035,vec3(1.0)),smoothstep(0.86,1.0,mb)*0.65);',
+' float inner=smoothstep(T,T+0.55,fe);',
+' vec2 gg=g*(1.0-step(0.5,m)*step(f,T));',
+' vec3 n=normalize(vec3(-gg*42.0*(1.0-inner*0.55),1.0));',
+' vec3 L=normalize(uLd);',
+' float diff=0.74+0.34*dot(n,L);',
+' vec3 H=normalize(L+vec3(0.0,0.0,1.0));',
+' float nh=max(dot(n,H),0.0);',
+' float spec=pow(nh,30.0)*0.42+pow(nh,6.0)*0.06;',
+' float rimL=pow(1.0-inner,2.2)*0.2;',
+' float gr=(hash(floor(pc*1.3))-0.5)*0.022;',
+' vec3 c=base*diff*(0.93+0.07*inner)+spec*(1.0+0.7*uVf.x)*vec3(1.0,0.97,0.92)+rimL*vec3(1.0,0.86,0.72)+gr;',
+' if(uVf.x>0.001){float fz=pow(1.0-n.z,2.5);c+=mix(vec3(1.0,0.8,0.6),vec3(0.8,0.88,0.98),0.5+0.5*n.x)*fz*0.28*uVf.x;c+=base*vec3(1.0,0.55,0.32)*(1.0-inner)*0.16*uVf.x;}',
+' vec3 outc=c*a+vec3(0.36,0.22,0.12)*halo;float outa=a+halo;',
+' if(lensOn>0.001){',
+'  vec2 lq=dL/lr;vec3 ng=normalize(vec3(lq*1.15,z+0.12));',
+'  vec3 Lg=normalize(vec3(-0.5,-0.62,0.6));vec3 Hg=normalize(Lg+vec3(0.0,0.0,1.0));float gh=max(dot(ng,Hg),0.0);',
+'  float s1=pow(gh,140.0)*1.9;float s2=pow(gh,12.0)*0.22;',
+'  float streak=smoothstep(0.2,0.0,length((lq-vec2(-0.08,-0.64))*vec2(0.55,2.6)))*0.9;',
+'  vec2 pr=uLens.xy-lq*lr*2.6;float frf=0.0;vec3 rcol=vec3(0.0);',
+'  for(int i=0;i<8;i++){vec4 b=uB[i*2];vec2 r=max(b.zw,vec2(0.5));vec2 q=(pr-b.xy)/r;float w=exp(-dot(q,q)*1.4);frf+=w;rcol+=uC[i*2]*w;}',
+'  rcol/=max(frf,0.0001);',
+'  float fr=pow(1.0-z,2.4);',
+'  vec3 env=mix(vec3(1.0,0.975,0.94),uBg*1.08,0.5+0.5*ng.y);',
+'  float ang=atan(lq.y,lq.x);',
+'  vec3 iri=0.5+0.5*cos(6.2832*(ang/6.2832+uTime*0.03+vec3(0.0,0.33,0.67)));',
+'  float rimLine=smoothstep(0.88,0.97,dl)*(0.45+0.55*clamp(-dot(normalize(lq+0.0001),vec2(0.6,0.75)),0.0,1.0))+smoothstep(0.93,0.985,dl)*0.35;',
+'  float botGlow=smoothstep(0.5,0.0,length(lq-vec2(0.25,0.62)))*0.22;',
+'  float inSh=pow(1.0-z,3.0)*max(0.0,dot(lq,vec2(0.55,0.75)))*0.4;',
+'  vec3 refl=mix(env,rcol*1.08,smoothstep(0.3,0.5,frf)*0.85);',
+'  vec3 addc=refl*fr*0.85+vec3(s1+s2+streak)+iri*pow(1.0-z,4.0)*0.32+vec3(rimLine*0.95)+vec3(1.0,0.8,0.55)*botGlow;',
+'  float addA=clamp(fr*0.7+s1+s2*0.5+streak*0.8+rimLine*0.7+botGlow*0.6,0.0,1.0);',
+'  vec3 gp=c*a*1.05+addc*(1.0-a*0.35)+vec3(0.28,0.17,0.09)*inSh;',
+'  float ga=clamp(a+(addA+inSh+0.04)*(1.0-a),0.0,1.0);',
+'  outc=mix(outc,gp,lensOn);outa=mix(outa,ga,lensOn);',
+' }',
+' outc+=vec3(0.30,0.18,0.10)*lsh*(1.0-outa);outa+=lsh*(1.0-outa);',
+' vec4 fin=vec4(outc+bgP*(1.0-outa),outa+bgA*(1.0-outa));',
+' if(uVf.y>0.001){vec2 vu=pc0/scr-0.5;float vg=smoothstep(0.42,0.85,length(vu*vec2(1.0,0.85)))*0.2*uVf.y;fin=vec4(vec3(0.24,0.14,0.07)*vg,vg)+fin*(1.0-vg);}',
+' gl_FragColor=fin;',
+'}'].join('\n');
+
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const f = q.get('for');
+      const l = q.get('lens');
+      if (f || l) this.setState({ urlFor: f ? f.slice(0, 40) : '', urlLens: l || '' });
+    } catch (e) {}
+    this._reduced = false;
+    try { this._reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this._measure = () => {
+      let seg = null;
+      try {
+        const sgs = (window.visualViewport && window.visualViewport.segments) || (window.getWindowSegments && window.getWindowSegments());
+        if (sgs && sgs.length === 2) {
+          const a = sgs[0], b = sgs[1];
+          seg = Math.abs(a.top - b.top) < 2 ? { dir: 'v', at: a.right, w: Math.max(0, b.left - a.right) } : { dir: 'h', at: a.bottom, w: Math.max(0, b.top - a.bottom) };
+        }
+      } catch (e) {}
+      this.setState({ vw: window.innerWidth, vh: window.innerHeight, seg });
+    };
+    this._measure();
+    window.addEventListener('resize', this._measure);
+    this.setState({ hour: new Date().getHours(), phase: this._reduced ? 'after' : 'intro' });
+    this._hourIv = setInterval(() => this.setState({ hour: new Date().getHours() }), 60000);
+    this.initGL();
+    if (this._noGL && this.mode() === 'messages' && !this._chatStarted) { this._chatStarted = true; this.chatIntro(); }
+  }
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    (this._timers || []).forEach((t) => clearTimeout(t));
+    if (this._praf) cancelAnimationFrame(this._praf);
+    clearInterval(this._hourIv);
+    clearTimeout(this._te);
+    window.removeEventListener('resize', this._measure);
+  }
+  mode() { return this.props.mode || 'gallery'; }
+  variant() { return this.props.variant || 'saved'; }
+  seg() {
+    const vw = this.state.vw ?? 1440, vh = this.state.vh ?? 900;
+    const fold = this.props.fold || 'auto';
+    if (fold === 'vertical') return { dir: 'v', at: vw / 2 - 12, w: 24 };
+    if (fold === 'horizontal') return { dir: 'h', at: vh / 2 - 12, w: 24 };
+    if (fold === 'none') return null;
+    if ((this.props.layout || 'auto') === 'dual-screen') return { dir: 'v', at: vw / 2 - 12, w: 24 };
+    return this.state.seg || null;
+  }
+  cls() {
+    const vw = this.state.vw ?? 1440, vh = this.state.vh ?? 900;
+    const map = { desktop: 'desktop', 'tablet-landscape': 'tabletL', foldable: 'square', tablet: 'tabletP', phone: 'phone', 'phone-landscape': 'phoneL', 'dual-screen': 'dualV' };
+    const lay = this.props.layout || 'auto';
+    if (lay !== 'auto' && map[lay] && lay !== 'dual-screen') return map[lay];
+    const sg = this.seg();
+    if (sg) return sg.dir === 'v' ? 'dualV' : 'dualH';
+    const r = vw / vh;
+    if (vh < 520 && r > 1.15) return 'phoneL';
+    if (vw < 600) return 'phone';
+    if (r < 0.85) return 'tabletP';
+    if (r <= 1.25) return 'square';
+    if (vw < 1300) return 'tabletL';
+    return 'desktop';
+  }
+  isPhone() { const c = this.cls(); return c === 'phone' || c === 'phoneL'; }
+  boxFor(cls, phase, gallery, W, H) {
+    const sg = this.seg();
+    const intro = phase === 'intro' || phase === 'flood';
+    const F = {
+      desktop: { i: [0.52, 0.08, 0.45, 0.88], a: [0.52, 0.08, 0.45, 0.88], g: [0.2, 0.06, 0.6, 0.82] },
+      tabletL: { i: [0.5, 0.1, 0.48, 0.84], a: [0.5, 0.1, 0.48, 0.84], g: [0.15, 0.08, 0.7, 0.8] },
+      square: { i: [0.28, 0.36, 0.74, 0.64], a: [0.36, 0.3, 0.66, 0.7], g: [0.04, 0.12, 0.92, 0.72] },
+      tabletP: { i: [-0.05, 0.4, 1.1, 0.6], a: [-0.05, 0.5, 1.1, 0.5], g: [-0.05, 0.14, 1.1, 0.7] },
+      phone: { i: [-0.14, 0.38, 1.28, 0.64], a: [-0.12, 0.04, 1.24, 0.96], g: [-0.1, 0.16, 1.2, 0.66] },
+      phoneL: { i: [0.5, 0.04, 0.5, 0.94], a: [0.5, 0.04, 0.5, 0.94], g: [0.18, 0.06, 0.64, 0.86] }
+    };
+    if (cls === 'dualV' && sg) { const x0 = (sg.at + sg.w) / W; return [(x0 + 0.01) * W, 0.06 * H, (1 - x0 - 0.02) * W, 0.88 * H]; }
+    if (cls === 'dualH' && sg) { const y1 = sg.at / H; return [0.03 * W, 0.04 * H, 0.94 * W, (y1 - 0.06) * H]; }
+    const f = (F[cls] || F.desktop)[gallery ? 'g' : (intro ? 'i' : 'a')];
+    return [f[0] * W, f[1] * H, f[2] * W, f[3] * H];
+  }
+  initGL() {
+    const cv = this._cv;
+    if (!cv) { this._noGL = true; this.setState({ phase: 'after' }); return; }
+    const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) { this._noGL = true; this.setState({ phase: 'after' }); return; }
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, PB_VS));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, PB_FS));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this._noGL = true; this.setState({ phase: 'after' }); return; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const U = (n) => gl.getUniformLocation(pr, n);
+    this._gl = gl;
+    this._u = { res: U('uRes'), time: U('uTime'), dpr: U('uDpr'), b: U('uB'), c: U('uC'), flood: U('uFlood'), reveal: U('uReveal'), floodC: U('uFloodC'), lens: U('uLens'), bgc: U('uBg'), bb: U('uBB'), g: U('uG'), gc: U('uGC'), wash: U('uWash'), ld: U('uLd'), vf: U('uVf'), rip: U('uRip'), par: U('uPar'), amb: U('uAmb'), fx: U('uFx'), aur: U('uAur'), cen: U('uCen'), tex: U('uTex'), tr: U('uTR'), ta: U('uTA'), textc: U('uTextC'), icon: U('uIcon'), ir: U('uIR'), ia: U('uIA'), iconc: U('uIconC') };
+    this._lens = null;
+    this._B = new Float32Array(64);
+    this._C = new Float32Array(48);
+    this._G = new Float32Array(20);
+    this._tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, this._tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, 1, 1, 0, gl.ALPHA, gl.UNSIGNED_BYTE, new Uint8Array([0]));
+    this._itex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this._itex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, 1, 1, 0, gl.ALPHA, gl.UNSIGNED_BYTE, new Uint8Array([0]));
+    gl.activeTexture(gl.TEXTURE0);
+    this._ic = document.createElement('canvas');
+    this._ic.width = 512; this._ic.height = 512;
+    this._iconName = '';
+    this._tc = document.createElement('canvas');
+    this._tc.width = 2048; this._tc.height = 256;
+    this._texWord = '';
+    try { document.fonts.load('200px Arcilla').then(() => { this._texWord = ''; }); } catch (e) {}
+    this._GC = new Float32Array(15);
+    this._blobs = [];
+    for (let i = 0; i < 16; i++) this._blobs.push({ x: 0, y: 0, vx: 0, vy: 0, s: 0, vs: 0, sy: 0, vsy: 0, c: [0.7, 0.45, 0.3], init: false });
+    this._q = 1;
+    this._ft = [];
+    this._t0 = performance.now();
+    this._last = this._t0;
+    this._box = null;
+    const loop = (now) => { this._raf = requestAnimationFrame(loop); this.frameGL(now); };
+    this._raf = requestAnimationFrame(loop);
+  }
+  drawIcon(name) {
+    const gl = this._gl, c = this._ic, x = c.getContext('2d');
+    x.clearRect(0, 0, 512, 512);
+    try { x.filter = 'blur(6px)'; } catch (e) {}
+    x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round';
+    const P = (pts) => { x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.closePath(); x.fill(); };
+    const RR = (rx, ry, w, h, r) => { x.beginPath(); x.moveTo(rx + r, ry); x.arcTo(rx + w, ry, rx + w, ry + h, r); x.arcTo(rx + w, ry + h, rx, ry + h, r); x.arcTo(rx, ry + h, rx, ry, r); x.arcTo(rx, ry, rx + w, ry, r); x.closePath(); x.fill(); };
+    const C = (cx, cy, r) => { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); };
+    const A = (cx, cy, r, a0, a1, lw) => { x.lineWidth = lw; x.beginPath(); x.arc(cx, cy, r, a0, a1); x.stroke(); };
+    const cut = (fn) => { x.globalCompositeOperation = 'destination-out'; fn(); x.globalCompositeOperation = 'source-over'; };
+    if (name === 'card') {
+      RR(70, 110, 372, 300, 38);
+      cut(() => { C(168, 206, 50); RR(240, 176, 150, 22, 11); RR(240, 216, 104, 16, 8); RR(110, 290, 292, 18, 9); RR(110, 326, 236, 18, 9); RR(110, 362, 160, 18, 9); });
+      C(168, 206, 34);
+    } else if (name === 'phone') {
+      RR(146, 28, 220, 456, 46);
+      cut(() => { RR(162, 58, 188, 400, 30); });
+      RR(220, 70, 72, 18, 9);
+      RR(186, 150, 130, 62, 28); P([[200, 200], [184, 226], [226, 206]]);
+      RR(212, 236, 112, 54, 26); P([[300, 280], [326, 300], [312, 272]]);
+      RR(186, 314, 100, 50, 24);
+    } else if (name === 'jet') {
+      x.beginPath(); x.ellipse(250, 256, 190, 32, 0, 0, Math.PI * 2); x.fill();
+      P([[430, 240], [495, 256], [430, 272]]);
+      P([[270, 244], [170, 80], [215, 80], [335, 244]]); P([[270, 268], [170, 432], [215, 432], [335, 268]]);
+      P([[95, 246], [40, 160], [75, 160], [140, 246]]); P([[95, 266], [40, 352], [75, 352], [140, 266]]);
+    } else if (name === 'anchor') {
+      A(256, 78, 36, 0, Math.PI * 2, 24); RR(242, 110, 28, 300, 10); RR(160, 150, 192, 26, 13);
+      A(256, 290, 150, 0.15 * Math.PI, 0.85 * Math.PI, 28);
+      P([[392, 330], [440, 300], [430, 360]]); P([[120, 330], [72, 300], [82, 360]]);
+    } else if (name === 'heart') {
+      x.beginPath(); x.moveTo(256, 450);
+      x.bezierCurveTo(40, 320, 40, 120, 160, 100); x.bezierCurveTo(210, 92, 245, 130, 256, 165);
+      x.bezierCurveTo(267, 130, 302, 92, 352, 100); x.bezierCurveTo(472, 120, 472, 320, 256, 450); x.fill();
+    } else if (name === 'lighthouse') {
+      P([[190, 470], [322, 470], [298, 190], [214, 190]]); RR(204, 128, 104, 62, 10); P([[188, 130], [324, 130], [256, 70]]);
+      RR(150, 462, 212, 30, 15); cut(() => { RR(224, 140, 64, 36, 6); });
+    } else if (name === 'lock') {
+      RR(126, 232, 260, 210, 34); A(256, 232, 86, Math.PI, Math.PI * 2, 36);
+      cut(() => { C(256, 318, 26); P([[244, 330], [268, 330], [276, 392], [236, 392]]); });
+    } else if (name === 'tree') {
+      RR(234, 290, 44, 190, 14); C(256, 190, 118); C(160, 255, 84); C(352, 255, 84); C(256, 290, 90);
+      RR(120, 470, 272, 22, 11);
+    } else if (name === 'gradcap') {
+      P([[256, 110], [480, 196], [256, 282], [32, 196]]);
+      x.beginPath(); x.moveTo(150, 232); x.lineTo(150, 320); x.quadraticCurveTo(256, 380, 362, 320); x.lineTo(362, 232); x.closePath(); x.fill();
+      x.lineWidth = 10; x.beginPath(); x.moveTo(256, 196); x.lineTo(420, 230); x.lineTo(420, 340); x.stroke(); RR(404, 330, 32, 70, 12);
+    } else if (name === 'shield') {
+      x.beginPath(); x.moveTo(256, 50); x.lineTo(430, 110); x.quadraticCurveTo(440, 340, 256, 470); x.quadraticCurveTo(72, 340, 82, 110); x.closePath(); x.fill();
+      cut(() => { C(256, 228, 40); P([[238, 240], [274, 240], [286, 340], [226, 340]]); });
+    } else if (name === 'signal') {
+      A(256, 270, 150, Math.PI, Math.PI * 2, 30); RR(80, 240, 72, 130, 28); RR(360, 240, 72, 130, 28);
+      x.lineWidth = 16; x.beginPath(); x.moveTo(116, 360); x.quadraticCurveTo(130, 440, 230, 430); x.stroke(); C(240, 430, 20);
+    } else if (name === 'skyline') {
+      x.beginPath(); x.arc(256, 250, 92, Math.PI, 0); x.fill(); RR(160, 246, 192, 100, 6); RR(246, 120, 20, 70, 6); C(256, 118, 14);
+      P([[100, 360], [126, 150], [152, 360]]); P([[360, 360], [386, 170], [412, 360]]);
+      RR(30, 300, 90, 190, 6); RR(392, 280, 90, 210, 6); RR(130, 340, 252, 150, 6);
+      cut(() => { [[60, 340], [430, 320], [430, 380], [190, 380], [300, 380]].forEach((w) => RR(w[0], w[1], 22, 30, 4)); x.beginPath(); x.arc(256, 492, 60, Math.PI, 0); x.fill(); });
+    } else if (name === 'vase') {
+      x.beginPath(); x.moveTo(206, 60); x.lineTo(306, 60); x.quadraticCurveTo(300, 120, 322, 150);
+      x.bezierCurveTo(470, 230, 430, 420, 330, 460); x.lineTo(182, 460); x.bezierCurveTo(82, 420, 42, 230, 190, 150); x.quadraticCurveTo(212, 120, 206, 60); x.fill();
+      RR(150, 455, 212, 26, 13);
+    } else if (name === 'carrier') {
+      x.beginPath(); x.moveTo(20, 300); x.lineTo(492, 300); x.lineTo(450, 380); x.lineTo(80, 380); x.closePath(); x.fill();
+      RR(10, 282, 492, 26, 8); RR(330, 200, 70, 90, 8); RR(352, 150, 12, 60, 4); RR(340, 160, 40, 8, 4);
+    }
+    try { x.filter = 'none'; } catch (e) {}
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this._itex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, gl.ALPHA, gl.UNSIGNED_BYTE, c);
+    gl.activeTexture(gl.TEXTURE0);
+    this._iconName = name;
+  }
+  drawWord(word) {
+    const gl = this._gl, c = this._tc, x = c.getContext('2d');
+    x.clearRect(0, 0, 2048, 256);
+    let fs = 200;
+    x.font = fs + 'px Arcilla, Georgia, serif';
+    const w = x.measureText(word).width;
+    fs = Math.min(200, fs * 1880 / Math.max(w, 1));
+    x.font = fs + 'px Arcilla, Georgia, serif';
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    try { x.filter = 'blur(5px)'; } catch (e) {}
+    x.fillStyle = '#fff';
+    x.fillText(word, 1024, 136);
+    try { x.filter = 'none'; } catch (e) {}
+    gl.bindTexture(gl.TEXTURE_2D, this._tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, gl.ALPHA, gl.UNSIGNED_BYTE, c);
+    this._texWord = word;
+  }
+  pal() {
+    return [[0.84, 0.50, 0.35], [0.74, 0.37, 0.23], [0.92, 0.68, 0.45], [0.95, 0.87, 0.74], [0.64, 0.71, 0.57], [0.52, 0.60, 0.47], [0.88, 0.63, 0.56]];
+  }
+  form(name, t, T) {
+    const out = [];
+    const H = (x, y) => [x, y, 0, 0, 2];
+    const add = (x, y, sx, sy, c, snap) => out.push([x, y, sx, sy, c, snap ? 1 : 0]);
+    const fill = (x, y) => { while (out.length < 16) out.push(H(x, y)); };
+    const TAU = Math.PI * 2;
+    if (name === 'drop') {
+      const k = Math.min(t / 0.9, 1), e = k * k;
+      for (let i = 0; i < 16; i++) add(300 + Math.sin(i * 2.4) * 6 * k, -260 + e * 630 + Math.cos(i * 1.7) * 6 * k, 0.3 + 0.55 * k, 1.0 - 0.45 * k, [0, 2, 6, 3][i % 4]);
+    } else if (name === 'burst') {
+      const k = Math.min(t / 0.5, 1), r = 30 + 230 * (1 - Math.pow(1 - k, 3));
+      for (let i = 0; i < 16; i++) { const a = i * 0.3927 + T * 1.4; add(300 + r * Math.cos(a), 370 + r * Math.sin(a), 0.42 + 0.12 * Math.sin(T * 6 + i), 0, [0, 2, 6, 3, 4][i % 5]); }
+    } else if (name === 'liquid') {
+      for (let i = 0; i < 16; i++) {
+        const big = i % 5 === 0 ? 0.55 : 0;
+        add(300 + 240 * Math.sin(T * 0.31 + i * 1.7) * Math.cos(T * 0.17 + i), 370 + 280 * Math.sin(T * 0.23 + i * 2.3), 0.42 + big + 0.3 * (0.5 + 0.5 * Math.sin(T * 0.6 + i)), 0, [0, 2, 4, 3, 1, 6, 2, 5][i % 8]);
+      }
+    } else if (name === 'initials') {
+      const P = [[60, 170], [60, 260], [60, 350], [60, 440], [140, 185], [185, 255], [140, 320]];
+      const B = [[270, 170], [270, 260], [270, 350], [270, 440], [345, 180], [380, 238], [340, 298], [390, 372], [345, 445]];
+      P.forEach((p, i) => add(p[0] + 60, p[1] + 60 + Math.sin(T * 2 + i * 0.5) * 4, 0.74 + 0.04 * Math.sin(T * 2.4 + i), 0, 0));
+      B.forEach((p, i) => add(p[0] + 60, p[1] + 60 + Math.sin(T * 2 + i * 0.5 + 2) * 4, 0.74 + 0.04 * Math.sin(T * 2.4 + i + 3), 0, 2));
+    } else if (name === 'jet') {
+      const k = Math.min(t / 4.2, 1);
+      const fx = -260 + k * 520, fy = -30 * k + Math.sin(T * 3) * 6;
+      const J = [[60, 370, .45, .38, 3], [120, 370, .55, .42, 3], [180, 370, .6, .45, 3], [240, 370, .62, .46, 3], [300, 370, .62, .46, 3], [360, 370, .6, .44, 3], [420, 370, .55, .4, 3], [480, 370, .42, .34, 2], [320, 310, .45, .32, 1], [280, 245, .4, .28, 1], [245, 185, .34, .24, 1], [320, 430, .45, .32, 1], [280, 495, .4, .28, 1], [245, 555, .34, .24, 1], [75, 310, .32, .26, 0], [60, 265, .26, .22, 0]];
+      J.forEach((p) => add(p[0] + fx, p[1] + fy, p[2], p[3], p[4]));
+    } else if (name === 'landscape') {
+      const rise = Math.min(t / 3, 1);
+      add(330, 330 - 110 * rise, 1.3, 0, 2); add(470 + Math.sin(T * 0.4) * 20, 140, 1.1, .4, 3); add(560 + Math.sin(T * 0.3) * 16, 158, .8, .34, 3);
+      add(40, 690, 2.4, 1.6, 4); add(300, 730, 2.9, 1.8, 5); add(560, 690, 2.4, 1.6, 4); add(170, 620, 1.4, .72, 0); add(430, 628, 1.5, .72, 1);
+      fill(330, 330);
+    } else if (name === 'wave') {
+      for (let i = 0; i < 16; i++) {
+        const ph = i * 0.55 - T * 2.2;
+        add(-30 + i * 42, 440 + 85 * Math.sin(ph), 0.62 + 0.14 * Math.cos(ph), 0, i % 3 === 0 ? 3 : (i % 3 === 1 ? 4 : 5));
+      }
+    } else if (name === 'cairn') {
+      const S = [[300, 640, 3.2, 1.25, 5], [290, 482, 2.5, 1.05, 3], [310, 348, 1.9, .85, 0], [298, 237, 1.35, .66, 2], [304, 150, .85, .45, 6]];
+      S.forEach((p, k) => add(p[0] + Math.sin(T * 1.3 + k) * 3 * k, p[1], p[2], p[3], p[4]));
+      add(510, 675, .6, .35, 2); add(100, 682, .5, .3, 1);
+      fill(300, 640);
+    } else if (name === 'bars') {
+      for (let i = 0; i < 16; i++) {
+        const h = 0.7 + 2.5 * Math.abs(Math.sin(T * 3.1 + i * 0.7) * Math.sin(T * 1.7 + i * 1.3));
+        add(22 + i * 37, 400, 0.27, h, i % 2 ? 2 : 0);
+      }
+    } else if (name === 'orbit') {
+      add(300, 360, 1.7, 0, 0);
+      for (let i = 0; i < 12; i++) {
+        const a = i * 0.5236 + T * 0.9;
+        add(300 + 260 * Math.cos(a), 360 + 84 * Math.sin(a), 0.3 + 0.08 * Math.sin(a), 0, i % 2 ? 2 : 3);
+      }
+      fill(300, 360);
+    } else if (name === 'spiral') {
+      for (let i = 0; i < 16; i++) {
+        const a = i * 0.75 + T * 0.9, r = 24 + i * 17;
+        add(300 + r * Math.cos(a), 370 + r * Math.sin(a) * 0.92, 0.82 - i * 0.033, 0, [0, 1, 2, 3][i % 4]);
+      }
+    } else if (name === 'rain') {
+      for (let i = 0; i < 12; i++) {
+        const y = ((T * 260 + i * 97) % 760) - 40;
+        add(50 + (i * 137) % 500, y, 0.24, 0.5, i % 2 ? 4 : 3, true);
+      }
+      add(160, 705, 2.2, 0.42, 5); add(330, 712, 2.6, 0.45, 4); add(500, 705, 2.0, 0.4, 5); add(330, 690, 1.0, 0.3, 3);
+    } else if (name === 'bounce') {
+      for (let i = 0; i < 9; i++) {
+        const ph = T * 2.6 + i * 0.9, hgt = Math.abs(Math.sin(ph)) * (260 + 30 * (i % 3));
+        const sq = Math.max(0, 1 - hgt / 40);
+        add(50 + i * 62, 660 - 30 - hgt, 0.46 * (1 + 0.35 * sq), 0.46 * (1 - 0.3 * sq), [0, 2, 4][i % 3]);
+      }
+      add(300, 712, 4.6, 0.32, 5);
+      fill(300, 712);
+    } else if (name === 'helix') {
+      for (let i = 0; i < 16; i++) {
+        const k = (i >> 1) / 7, ph = k * TAU * 1.1 + T * 1.6, sgn = i % 2 ? -1 : 1;
+        add(300 + sgn * 150 * Math.sin(ph), 90 + k * 560, 0.36 + 0.14 * Math.cos(ph) * sgn, 0, i % 2 ? 2 : 0);
+      }
+    } else if (name === 'bloom') {
+      const open = 0.5 + 0.5 * Math.sin(T * 1.1);
+      add(300, 370, 0.85 + 0.15 * open, 0, 2);
+      for (let i = 0; i < 12; i++) {
+        const a = i * 0.5236 + T * 0.25, r = 70 + 140 * open;
+        add(300 + r * Math.cos(a), 370 + r * Math.sin(a), 0.5, 0.5, i % 2 ? 0 : 1);
+      }
+      add(300, 650, 0.25, 1.6, 4); add(250, 590, 0.6, 0.3, 4); add(350, 610, 0.6, 0.3, 4);
+    } else if (name === 'worm') {
+      for (let i = 0; i < 16; i++) {
+        const u = T * 0.8 - i * 0.2;
+        add(300 + 230 * Math.sin(u), 370 + 210 * Math.sin(u * 1.6) * Math.cos(u * 0.4), 0.62 - i * 0.022, 0, i % 4 === 0 ? 2 : 5);
+      }
+    } else if (name === 'cradle') {
+      for (let k = 0; k < 4; k++) add(180 + k * 80, 150, 1.0, 0.24, 6);
+      const sw = Math.sin(T * 3.2);
+      for (let k = 0; k < 5; k++) {
+        let ang = 0;
+        if (k === 0) ang = Math.min(0, sw) * 0.7;
+        if (k === 4) ang = Math.max(0, sw) * 0.7;
+        const px = 180 + k * 60, L2 = 300;
+        add(px + L2 * Math.sin(ang), 150 + L2 * Math.cos(ang), 0.48, 0, k % 2 ? 2 : 3);
+      }
+      fill(300, 150);
+    } else if (name === 'infinity') {
+      for (let i = 0; i < 16; i++) {
+        const a = T * 1.2 + i * 0.393, d = 1 + Math.sin(a) * Math.sin(a);
+        add(300 + 250 * Math.cos(a) / d, 370 + 250 * Math.sin(a) * Math.cos(a) / d, 0.36 + 0.1 * Math.sin(a * 2), 0, i % 2 ? 0 : 2);
+      }
+    } else if (name === 'lava') {
+      for (let i = 0; i < 14; i++) {
+        const sp = 0.4 + (i % 3) * 0.18;
+        add(110 + (i % 4) * 128 + Math.sin(T * 0.7 + i) * 20, 380 + 290 * Math.sin(T * sp + i * 1.3), 0.5 + 0.28 * Math.sin(T * 0.9 + i), 0, [0, 1, 2][i % 3]);
+      }
+      add(300, 720, 4.4, 0.5, 1); add(300, 20, 4.4, 0.4, 2);
+    } else if (name === 'vase') {
+      const prof = (u) => 0.95 + 0.75 * Math.sin(Math.min(u / 0.62, 1) * Math.PI * 0.95) * (u < 0.62 ? 1 : 0) + (u >= 0.62 ? (0.55 + 0.5 * Math.max(0, (u - 0.82) / 0.18)) - 0.95 : 0);
+      for (let i = 0; i < 12; i++) {
+        const u = i / 11;
+        add(300 + Math.sin(T * 5 + i) * 3, 640 - u * 440, prof(u) * (1 + 0.04 * Math.sin(T * 7 + i * 0.8)), 0.5, (i + Math.floor(T * 3)) % 2 ? 3 : 0);
+      }
+      add(300, 690, 3.4, 0.32, 6); add(300, 715, 2.2, 0.3, 5);
+      fill(300, 690);
+    } else if (name === 'shield') {
+      const pts = [[150, 170], [225, 160], [300, 150], [375, 160], [450, 170], [455, 260], [445, 360], [415, 450], [365, 540], [300, 610], [235, 540], [185, 450], [155, 360], [145, 260]];
+      const pulse = 1 + 0.04 * Math.sin(T * 3);
+      pts.forEach((p, i) => add(300 + (p[0] - 300) * pulse, 370 + (p[1] - 370) * pulse, 0.5, 0, i % 2 ? 1 : 0));
+      add(300, 330, 0.55, 0, 2); add(300, 400, 0.2, 0.55, 2);
+    } else if (name === 'anchor') {
+      const rot = Math.sin(T * 1.2) * 0.08;
+      const pts = [];
+      for (let k = 0; k < 6; k++) pts.push([300, 200 + k * 70, .42, 0, 5]);
+      pts.push([300, 140, .55, 0, 6]); pts.push([220, 250, .4, .3, 5]); pts.push([380, 250, .4, .3, 5]);
+      for (let k = 0; k < 5; k++) { const a = Math.PI * (0.15 + 0.7 * k / 4); pts.push([300 - 150 * Math.cos(a), 520 + 110 * Math.sin(a), .42, 0, 4]); }
+      pts.push([140, 490, .5, .38, 4]); pts.push([460, 490, .5, .38, 4]);
+      pts.forEach((p) => { const dx = p[0] - 300, dy = p[1] - 140; add(300 + dx * Math.cos(rot) - dy * Math.sin(rot), 140 + dx * Math.sin(rot) + dy * Math.cos(rot), p[2], p[3], p[4]); });
+    } else if (name === 'heartbeat') {
+      const ecg = (u) => { u = ((u % 1) + 1) % 1; if (u < 0.3) return 0.06 * Math.sin(u * 20); if (u < 0.34) return -0.35; if (u < 0.38) return 1.4; if (u < 0.42) return -0.6; if (u < 0.6) return 0.25 * Math.sin((u - 0.42) / 0.18 * Math.PI); return 0; };
+      for (let i = 0; i < 16; i++) {
+        const x = 10 + i * 39;
+        add(x, 380 - ecg(x / 600 - T * 0.6) * 170, 0.3, 0, i % 2 ? 0 : 1);
+      }
+    } else if (name === 'ripple') {
+      add(300, 370, 0.6 + 0.1 * Math.sin(T * 4), 0, 2);
+      for (let k = 0; k < 3; k++) {
+        const r = ((T * 95 + k * 125) % 375) + 20, sz = 0.46 * Math.max(0.02, 1 - r / 395);
+        for (let j = 0; j < 5; j++) { const a = j * 1.2566 + k * 0.6; add(300 + r * Math.cos(a), 370 + r * Math.sin(a) * 0.8, sz, 0, k === 1 ? 4 : 3, true); }
+      }
+    } else if (name === 'school') {
+      const path = (u) => [300 + 220 * Math.sin(u * 0.9), 370 + 190 * Math.sin(u * 1.5 + 0.6)];
+      for (let k = 0; k < 8; k++) {
+        const off = ((k % 3) - 1) * 46, u = T - k * 0.17;
+        const p = path(u), q = path(u - 0.09);
+        const dx = p[0] - q[0], dy = p[1] - q[1], dl = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dl * off, ny = dx / dl * off;
+        add(p[0] + nx, p[1] + ny, 0.42, 0.3, k % 2 ? 2 : 0);
+        add(p[0] + nx - dx / dl * 34, p[1] + ny - dy / dl * 34, 0.22, 0.24, k % 2 ? 6 : 1);
+      }
+    } else if (name === 'hourglass') {
+      const k = Math.min(t / 4.6, 1);
+      add(300, 120, 2.2, 0.24, 6); add(300, 660, 2.2, 0.24, 6);
+      add(300, 230 + 40 * k, 1.5 * (1 - k) + 0.05, 1.1 * (1 - k) + 0.05, 2);
+      add(300, 600 - 40 * k, 1.5 * k + 0.05, 1.0 * k + 0.05, 2);
+      for (let i = 0; i < 6; i++) add(300 + Math.sin(T * 9 + i) * 3, 330 + ((T * 320 + i * 45) % 250), 0.14, 0.2, 3, true);
+    } else if (name === 'grid') {
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const w = Math.sin(T * 3 - (r + c) * 0.75);
+        add(135 + c * 110, 205 + r * 110, 0.3 + 0.22 * (0.5 + 0.5 * w), 0, (r + c) % 2 ? 4 : 0);
+      }
+    } else if (name === 'constellation') {
+      const S = [[120, 180], [230, 120], [360, 160], [470, 110], [520, 260], [410, 330], [300, 300], [180, 360], [110, 500], [250, 520], [380, 560], [500, 480]];
+      S.forEach((p, i) => add(p[0] + Math.sin(T * 0.5 + i) * 8, p[1] + Math.cos(T * 0.4 + i) * 8, 0.16 + 0.14 * (0.5 + 0.5 * Math.sin(T * 2.3 + i * 1.9)), 0, i % 3 ? 3 : 2));
+    } else if (name === 'carrier') {
+      add(300, 520, 4.4, 0.4, 6); add(300, 578, 3.7, 0.52, 5);
+      add(455, 452, 0.48, 0.78, 6); add(455, 392, 0.18, 0.42, 3);
+      const k = (t % 3.2) / 3.2, jx = 110 + k * k * 600, jy = 468 - Math.max(0, k - 0.55) * 430;
+      add(jx, jy, 0.5, 0.2, 3, true); add(jx - 8, jy, 0.18, 0.44, 2, true); add(jx - 38, jy - 8, 0.14, 0.22, 2, true);
+      add(215, 486, 0.42, 0.18, 3); add(210, 486, 0.15, 0.36, 2);
+      for (let i = 0; i < 5; i++) add(((i * 140 + T * 60) % 760) - 80, 648 + Math.sin(T * 2 + i) * 6, 0.9, 0.16, 4, true);
+    } else if (name === 'signal') {
+      add(300, 360, 0.7 + 0.08 * Math.sin(T * 8), 0, 0); add(300, 468, 0.3, 0.95, 6);
+      for (let k = 0; k < 2; k++) {
+        const r = ((T * 120 + k * 120) % 240) + 70, sz = 0.36 * Math.max(0.03, 1 - (r - 70) / 250);
+        [150, 180, 210, -30, 0, 30].forEach((d, j) => { const a = d * Math.PI / 180; add(300 + r * Math.cos(a), 360 + r * Math.sin(a), sz, 0, j < 3 ? 2 : 3, true); });
+      }
+    } else if (name === 'lock') {
+      const open = Math.max(0, Math.sin(T * 1.3)) * 55;
+      add(300, 480, 2.3, 1.6, 2); add(300, 462, 0.26, 0, 5); add(300, 510, 0.12, 0.34, 5);
+      for (let i = 0; i < 9; i++) { const a = Math.PI + Math.PI * i / 8; add(300 + 112 * Math.cos(a), 372 - open * (i > 4 ? 1 : 0.15) + 128 * Math.sin(a), 0.34, 0, 6); }
+    } else if (name === 'vinyl') {
+      add(300, 380, 2.7, 0, 1); add(300, 380, 0.72, 0, 2);
+      for (let i = 0; i < 8; i++) { const a = i * 0.785 + T * 3.2; add(300 + 160 * Math.cos(a), 380 + 160 * Math.sin(a), i % 2 ? 0.34 : 0.2, 0, i % 2 ? 6 : 5); }
+      for (let i = 0; i < 4; i++) add(540 - i * 42, 150 + i * 52 + Math.sin(T * 2) * 4, 0.2, 0.2, 3);
+    } else if (name === 'surf') {
+      const drift = Math.sin(T * 0.6) * 20;
+      for (let i = 0; i < 11; i++) { const a = Math.PI * 0.9 + i * 0.5 + T * 0.4, r = 210 - i * 15; add(330 + drift + r * Math.cos(a), 430 + r * Math.sin(a) * 0.85, 0.6 - i * 0.025, 0, i < 4 ? 5 : (i < 8 ? 4 : 3)); }
+      const sx = 230 + Math.sin(T * 1.2) * 90, sy = 470 + Math.cos(T * 1.2) * 30;
+      add(sx, sy, 0.62, 0.16, 3); add(sx + 4, sy - 42, 0.18, 0.44, 1);
+      for (let i = 0; i < 3; i++) add(sx - 50 - i * 26, sy - 18 - ((T * 90 + i * 30) % 60), 0.12, 0, 3, true);
+    } else if (name === 'arches') {
+      [70, 230, 390, 550].forEach((x, i) => { add(x, 572, 0.42, 0.95, 6); add(x, 470, 0.4, 0.9, 6); });
+      [150, 310, 470].forEach((cx, i) => { const sh = 0.04 * Math.sin(T * 2 - i); add(cx - 48, 372, 0.46 + sh, 0, 3); add(cx + 48, 372, 0.46 + sh, 0, 3); });
+      add(300, 660, 4.8, 0.3, 5);
+    } else if (name === 'route') {
+      const P = (u) => { const a = [70, 580], c = [110, 150], b = [530, 210]; return [(1 - u) * (1 - u) * a[0] + 2 * (1 - u) * u * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * (1 - u) * u * c[1] + u * u * b[1]]; };
+      add(70, 580, 0.46, 0, 0); add(530, 210, 0.46, 0, 4);
+      for (let i = 1; i < 13; i++) { const p = P(i / 13); add(p[0], p[1], 0.11 + 0.05 * Math.sin(T * 4 - i), 0, 3); }
+      const u = (t / 5) % 1, p = P(u), q = P(Math.min(1, u + 0.02));
+      add(p[0], p[1], 0.36, 0.2, 2);
+    } else if (name === 'heart') {
+      const ph = (T * 1.4) % 1, beat = 1 + 0.1 * Math.exp(-Math.pow((ph - 0.1) / 0.05, 2)) + 0.07 * Math.exp(-Math.pow((ph - 0.3) / 0.05, 2));
+      for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, x = 16 * Math.pow(Math.sin(a), 3), y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); add(300 + x * 13 * beat, 360 - y * 13 * beat, 0.42, 0, i % 2 ? 0 : 6); }
+      add(300, 330, 1.1 * beat, 0, 0); add(300, 420, 0.8 * beat, 0, 6);
+    } else if (name === 'tree') {
+      add(300, 630, 0.34, 0.7, 5); add(300, 560, 0.3, 0.7, 5); add(300, 490, 0.28, 0.6, 5);
+      for (let i = 0; i < 9; i++) { const a = i * 0.698 + 0.3, r = i % 2 ? 120 : 70; add(300 + r * Math.cos(a) + Math.sin(T * 1.1 + i) * 9, 330 + r * Math.sin(a) * 0.8 + Math.cos(T * 0.9 + i) * 6, 0.62 + (i % 3) * 0.1, 0, i % 3 === 0 ? 2 : 4); }
+      for (let i = 0; i < 2; i++) { const y = ((T * 70 + i * 160) % 330) + 380; add(380 + i * 60 + Math.sin(T * 2 + i) * 30, y, 0.12, 0.08, 2, true); }
+      add(300, 690, 3.2, 0.3, 4);
+    } else if (name === 'face') {
+      const bl = (T % 3.6) < 0.18 ? 0.12 : 1;
+      add(220, 300, 0.44, 0.44 * bl, 1); add(380, 300, 0.44, 0.44 * bl, 1);
+      for (let i = 0; i < 9; i++) { const u = i / 8; add(190 + u * 220, 440 + 72 * Math.sin(Math.PI * u) * (0.85 + 0.15 * Math.sin(T * 2)), 0.3, 0, 0); }
+      add(160, 410, 0.38, 0.22, 6); add(440, 410, 0.38, 0.22, 6);
+    } else if (name === 'sphere3d' || name === 'cube3d' || name === 'knot') {
+      const pts = [];
+      if (name === 'sphere3d') {
+        for (let i = 0; i < 16; i++) { const y = 1 - (i + 0.5) / 8, r = Math.sqrt(Math.max(0, 1 - y * y)), a = i * 2.39996; pts.push([Math.cos(a) * r * 220, y * 220, Math.sin(a) * r * 220]); }
+      } else if (name === 'cube3d') {
+        const V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+        V.forEach((v) => pts.push(v.map((c) => c * 140)));
+        [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4]].forEach(([a, b]) => pts.push(V[a].map((c, k) => (c + V[b][k]) * 70)));
+      } else {
+        for (let i = 0; i < 16; i++) { const u = i / 16 * Math.PI * 2 + T * 0.5; pts.push([(Math.sin(u) + 2 * Math.sin(2 * u)) * 68, (Math.cos(u) - 2 * Math.cos(2 * u)) * 68, -Math.sin(3 * u) * 68]); }
+      }
+      const ay = T * 0.75, ax = 0.45 + Math.sin(T * 0.3) * 0.25;
+      pts.forEach((p, i) => {
+        let x = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay), y = p[1];
+        const y2 = y * Math.cos(ax) - z * Math.sin(ax), z2 = y * Math.sin(ax) + z * Math.cos(ax);
+        const dep = (z2 / 220 + 1) / 2, per = 1 + z2 / 900;
+        add(300 + x * per, 370 + y2 * per, 0.16 + 0.3 * dep, 0, dep > 0.55 ? 3 : (dep > 0.35 ? 2 : 1));
+      });
+    } else if (name === 'tunnel') {
+      for (let k = 0; k < 4; k++) {
+        const z = ((T * 0.32 + k / 4) % 1), e = z * z;
+        for (let j = 0; j < 4; j++) { const a = j * Math.PI / 2 + k * 0.45 + T * 0.7; add(300 + (30 + e * 340) * Math.cos(a), 370 + (30 + e * 300) * Math.sin(a), 0.05 + e * 0.72, 0, (k + j) % 2 ? 0 : 3, true); }
+      }
+    } else if (name === 'brush') {
+      const p = Math.min(t / 2.8, 1);
+      for (let i = 0; i < 16; i++) {
+        const u = (i / 15) * p, x = 60 + u * 480, y = 380 + Math.sin(u * Math.PI * 2.2 + 0.4) * 150 * (1 - u * 0.3);
+        add(x, y, (0.2 + 0.42 * Math.sin(Math.PI * Math.min(1, u * 1.05))) * (i / 15 <= p + 0.001 ? 1 : 0.0), 0.36, i < 6 ? 0 : (i < 11 ? 2 : 6));
+      }
+    } else if (name === 'mobile') {
+      add(300, 110, 0.14, 0.45, 6);
+      const a1 = Math.sin(T * 0.8) * 0.16, L1 = [300 - 160 * Math.cos(a1), 190 - 160 * Math.sin(a1)], R1 = [300 + 160 * Math.cos(a1), 190 + 160 * Math.sin(a1)];
+      for (let i = -1; i <= 1; i++) add(300 + i * 100 * Math.cos(a1), 190 + i * 100 * Math.sin(a1), 0.95, 0.1, 6);
+      add(L1[0], L1[1] + 110, 0.62, 0, 0);
+      const c2 = [R1[0], R1[1] + 90], a2 = Math.sin(T * 1.15 + 1) * 0.28, L2 = [c2[0] - 90 * Math.cos(a2), c2[1] - 90 * Math.sin(a2)], R2 = [c2[0] + 90 * Math.cos(a2), c2[1] + 90 * Math.sin(a2)];
+      add(c2[0] - 45 * Math.cos(a2), c2[1] - 45 * Math.sin(a2), 0.55, 0.1, 6); add(c2[0] + 45 * Math.cos(a2), c2[1] + 45 * Math.sin(a2), 0.55, 0.1, 6);
+      add(L2[0], L2[1] + 90, 0.46, 0, 2); add(R2[0], R2[1] + 75, 0.36, 0.5, 4);
+    } else if (name === 'email' || name === 'name' || name === 'phone' || name === 'card' || name === 'connect') {
+      for (let i = 0; i < 16; i++) {
+        const a = i * 0.3927 + T * 0.5, drip = i % 4 === 0;
+        if (drip) add(40 + (i * 61) % 520, 440 + ((T * 70 + i * 40) % 220), 0.12, 0.18, 2, true);
+        else add(300 + 330 * Math.cos(a), 370 + 120 * Math.sin(a), 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(T * 3 + i)), 0, [0, 2, 6, 3][i % 4]);
+      }
+    } else if (name === 'sunset') {
+      const k = Math.min(t / 6, 1);
+      add(300, 300 + k * 170, 1.35, 0, 2);
+      for (let i = 0; i < 6; i++) add(300 + Math.sin(T * 3 + i * 1.7) * 14, 560 + i * 24, (1.2 - i * 0.16) * (1 - k * 0.3), 0.14, i % 2 ? 2 : 0);
+      add(300, 650, 4.8, 0.42, 4);
+      for (let b = 0; b < 2; b++) { const bx = ((T * 40 + b * 200) % 700) - 50, by = 170 + b * 40 + Math.sin(T * 2 + b) * 8, fl = Math.sin(T * 9 + b) * 0.1; add(bx - 14, by, 0.22, 0.08 + fl * 0.5, 1); add(bx + 14, by, 0.22, 0.08 - fl * 0.5, 1); }
+    } else if (name === 'lighthouse') {
+      [[300, 640, .72, .7, 3], [300, 562, .64, .7, 0], [300, 484, .56, .7, 3], [300, 410, .5, .65, 0]].forEach((p) => add(p[0], p[1], p[2], p[3], p[4]));
+      add(300, 340, 0.42 + 0.06 * Math.sin(T * 5), 0, 2); add(300, 292, 0.32, 0.2, 1);
+      add(220, 700, 1.3, 0.42, 5); add(390, 708, 1.5, 0.45, 5);
+      add(((T * 50) % 700) - 50, 690, 0.8, 0.12, 4, true); add(((T * 50 + 350) % 700) - 50, 700, 0.7, 0.12, 4, true);
+    } else if (name === 'aurora') {
+      add(150, 630, 2.3, 1.7, 5); add(380, 610, 2.7, 2.1, 4); add(560, 650, 1.9, 1.4, 5);
+      add(380, 470, 0.55, 0.3, 3); add(150, 520, 0.42, 0.26, 3); add(560, 560, 0.36, 0.22, 3);
+      add(300, 715, 4.4, 0.25, 4);
+      for (let i = 0; i < 6; i++) add(60 + i * 95 + Math.sin(i * 7) * 30, 120 + (i % 3) * 50, 0.08 + 0.06 * (0.5 + 0.5 * Math.sin(T * 3 + i * 2)), 0, 3);
+    } else if (name === 'skyline') {
+      const tw = (i) => 1 + 0.05 * Math.sin(T * 2.5 + i);
+      add(300, 410, 1.1 * tw(0), 0.9, 3); add(300, 500, 1.25, 0.6, 6); add(300, 325, 0.18, 0.42, 2);
+      add(150, 430, 0.18, 1.4, 0); add(450, 450, 0.18, 1.2, 0);
+      add(95, 565, 0.8, 0.9 * tw(1), 6); add(200, 585, 0.9, 0.7 * tw(2), 3); add(405, 575, 0.9, 0.8 * tw(3), 6); add(515, 562, 0.8, 0.95 * tw(4), 3);
+      for (let i = 0; i < 3; i++) add(180 + i * 120, 662 + Math.abs(i - 1) * 10, 0.6, 0.22, 4);
+    } else if (name === 'gradcap') {
+      const sw = Math.sin(T * 2.2) * 0.35;
+      add(300, 330, 2.3, 0.32, 1); add(300, 398, 1.25, 0.62, 1); add(300, 322, 0.13, 0, 2);
+      for (let i = 1; i <= 3; i++) add(300 + Math.sin(sw) * 0 + i * 34, 330 + i * 26 + Math.sin(sw + i * 0.3) * i * 6, 0.07, 0.12, 2);
+      add(410 + Math.sin(sw) * 18, 432, 0.14, 0.34, 2);
+      add(300, 560, 1.7, 0.36, 3); add(300, 560, 0.22, 0.48, 0);
+    } else if (name === 'melt') {
+      for (let i = 0; i < 16; i++) add(40 + i * 35 + Math.sin(i * 3.1) * 20, 700 - (i % 3) * 14, 0.9 + (i % 4) * 0.2, 0.42, [5, 4, 0, 3][i % 4]);
+    }
+    fill(300, 370);
+    const vis = out.filter((p) => p[2] > 0.001);
+    if (vis.length) out.forEach((p, i) => { if (p[2] <= 0.001) { const v = vis[i % vis.length]; p[0] = v[0]; p[1] = v[1]; p[4] = v[4]; } });
+    return out;
+  }
+  frameGL(now) {
+    const gl = this._gl, cv = this._cv;
+    if (!gl || !cv) return;
+    const motion = this.props.motion !== false && !this._reduced;
+    const dt = Math.min((now - this._last) / 1000, 0.05);
+    this._last = now;
+    this._ft.push(dt);
+    if (this._ft.length > 60) {
+      const avg = this._ft.reduce((a, b) => a + b, 0) / this._ft.length;
+      if (avg > 0.019 && this._q > 0.45) this._q = Math.max(0.45, this._q - 0.12);
+      else if (avg < 0.0135 && this._q < 1) this._q = Math.min(1, this._q + 0.04);
+      this._ft = [];
+    }
+    const phone = this.isPhone();
+    const W = cv.clientWidth, Hh = cv.clientHeight;
+    const lc0 = this.cls();
+    const dpr = Math.min(window.devicePixelRatio || 1, lc0 === 'desktop' || lc0 === 'tabletL' ? 1.25 : 1.0) * this._q;
+    const pw = Math.max(1, Math.round(W * dpr)), ph = Math.max(1, Math.round(Hh * dpr));
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    const el = motion ? (now - this._t0) / 1000 : 30;
+    const T = el;
+    this._T = T;
+    const INTRO = ['liquid', 'initials', 'jet'];
+    const SEQ = ['orbit', 'carrier', 'ripple', 'sphere3d', 'wave', 'surf', 'vase', 'lock', 'shield', 'tunnel', 'anchor', 'vinyl', 'school', 'arches', 'cairn', 'cube3d', 'bounce', 'melt', 'helix', 'heart', 'bloom', 'tree', 'grid', 'knot', 'spiral', 'route', 'email', 'constellation', 'signal', 'aurora', 'bars', 'face', 'gradcap', 'heartbeat', 'brush', 'sunset', 'hourglass', 'mobile', 'skyline', 'lava', 'lighthouse', 'infinity', 'worm', 'melt', 'cradle', 'rain', 'landscape', 'jet', 'name', 'initials', 'liquid'];
+    const DUR = { connect: 5.5, phone: 4.5, card: 4.5, email: 6.5, name: 5.5, sunset: 7, lighthouse: 7.5, aurora: 8, skyline: 6, gradcap: 5, carrier: 6.4, signal: 4.5, lock: 5.2, vinyl: 6, surf: 7, arches: 5.5, route: 5, heart: 4.5, tree: 7, face: 5, sphere3d: 7, cube3d: 6.5, tunnel: 6, knot: 7, brush: 5, mobile: 7.5, orbit: 6.5, ripple: 4, wave: 7.5, vase: 6.5, shield: 4, anchor: 5, school: 8.5, cairn: 5.5, bounce: 5, melt: 2.6, helix: 6, bloom: 7.5, grid: 3.5, spiral: 6.5, constellation: 5, bars: 4, heartbeat: 4.5, hourglass: 4.6, lava: 8.5, infinity: 5.5, worm: 6.5, cradle: 5, rain: 5.5, landscape: 7.5, jet: 4.6, initials: 5, liquid: 7.5 };
+    if (!this._seqLen) this._seqLen = SEQ.reduce((a, n) => a + (DUR[n] || 4.8), 0);
+    let phase, flood = 0, reveal = 0, formName, ft;
+    const gallery = this.mode() === 'gallery';
+    const GSEQ = ['burst', 'name', 'sunset', 'carrier', 'email', 'lighthouse', 'aurora', 'connect', 'skyline', 'gradcap', 'phone', 'signal', 'lock', 'name', 'surf', 'vinyl', 'email', 'arches', 'route', 'connect', 'sphere3d', 'tunnel', 'card', 'heart', 'tree', 'name', 'face', 'brush', 'email', 'mobile', 'cube3d', 'connect', 'knot', 'orbit', 'phone', 'ripple', 'wave', 'name', 'vase', 'shield', 'email', 'anchor', 'school', 'connect', 'cairn', 'bounce', 'card', 'helix', 'bloom', 'name', 'grid', 'spiral', 'email', 'constellation', 'bars', 'connect', 'heartbeat', 'hourglass', 'phone', 'lava', 'infinity', 'name', 'worm', 'cradle', 'email', 'rain', 'landscape', 'connect', 'jet', 'initials', 'liquid'];
+    const msgs = this.mode() === 'messages' || this.mode() === 'profile';
+    const introForm = this.mode() === 'profile' ? 'card' : 'phone';
+    if (this._reduced || !motion || gallery) phase = 'after';
+    if (msgs && (this._reduced || !motion)) phase = 'after';
+    if (msgs) {
+      if (phase === 'after') { formName = 'liquid'; ft = 0; }
+      else if (el < 1.0) { phase = 'intro'; formName = 'drop'; ft = el; }
+      else if (el < 2.6) { phase = 'intro'; formName = 'burst'; ft = el - 1.0; }
+      else if (el < 5.8) { phase = 'intro'; formName = introForm; ft = el - 2.6; }
+      else if (el < 7.4) { phase = 'flood'; const k = Math.min(1, (el - 5.8) / 1.6); flood = k * k * (3 - 2 * k); formName = 'liquid'; ft = 0; }
+      else if (el < 9.6) { phase = 'rub'; flood = 1; const k = (el - 7.4) / 2.2; reveal = k * k * (3 - 2 * k) * 1.15; formName = 'liquid'; ft = 0; }
+      else { phase = 'after'; formName = 'liquid'; ft = 0; }
+    }
+    else if (phase !== 'after' && el < 10) { phase = 'intro'; if (el < 1.0) { formName = 'drop'; ft = el; } else if (el < 2.6) { formName = 'burst'; ft = el - 1.0; } else if (el < 6.2) { formName = 'initials'; ft = el - 2.6; } else { formName = 'jet'; ft = el - 6.2; } }
+    else if (phase !== 'after' && el < 12.6) { phase = 'flood'; const k = Math.min(1, (el - 10) / 1.6); flood = k * k * (3 - 2 * k); formName = 'liquid'; ft = 0; }
+    else if (phase !== 'after' && el < 15.6) { phase = 'rub'; flood = 1; const k = (el - 12.6) / 3; reveal = k * k * (3 - 2 * k) * 1.15; formName = 'orbit'; ft = 0; }
+    else if (gallery) {
+      phase = 'after';
+      if (this._gi == null) { this._gi = 0; this._gStart = T; }
+      if (this._gNext) { this._gi = (this._gi + 1) % GSEQ.length; this._gStart = T; this._gNext = false; }
+      if (motion && T - this._gStart > (DUR[GSEQ[this._gi]] || 5) + 1.2) { this._gi = (this._gi + 1) % GSEQ.length; this._gStart = T; }
+      formName = GSEQ[this._gi]; ft = T - this._gStart;
+      if (this.state.gIdx !== this._gi) this.setState({ gIdx: this._gi, gName: formName, gCount: GSEQ.length });
+    }
+    else {
+      phase = 'after';
+      let a = Math.max(0, el - 15.6) % this._seqLen;
+      formName = SEQ[0]; ft = a;
+      for (let i = 0; i < SEQ.length; i++) { const d = DUR[SEQ[i]] || 4.8; if (a < d) { formName = SEQ[i]; ft = a; break; } a -= d; }
+    }
+    const want = phase === 'intro' ? 'intro' : (phase === 'flood' ? 'flood' : (phase === 'rub' ? 'rub' : 'after'));
+    if (this.state.phase !== want) this.setState({ phase: want });
+    if (this.mode() === 'messages' && (want === 'after' || want === 'rub') && !this._chatStarted) { this._chatStarted = true; this.chatIntro(); }
+
+    const lcls = this.cls();
+    let tb = this.boxFor(lcls, phase, gallery, W, Hh);
+    if (msgs) {
+      const small = lcls === 'phone' || lcls === 'phoneL';
+      if (phase === 'intro' || phase === 'flood') tb = small ? [-0.1 * W, 0.12 * Hh, 1.2 * W, 0.72 * Hh] : [0.25 * W, 0.06 * Hh, 0.5 * W, 0.86 * Hh];
+      else tb = [-0.05 * W, -0.02 * Hh, 1.1 * W, 1.04 * Hh];
+    }
+    if (lcls === 'phone' && !gallery && phase === 'after' && this._sheetTopPx != null) {
+      const top = this._sheetTopPx;
+      tb = [-0.12 * W, 0.02 * Hh, 1.24 * W, Math.max(Hh * 0.22, top - 0.02 * Hh + 36)];
+    }
+    if (!this._box) this._box = tb.slice();
+    for (let i = 0; i < 4; i++) this._box[i] += (tb[i] - this._box[i]) * Math.min(1, dt * 2.5);
+    const [cbx, cby, cbw, cbh] = this._box;
+    const s = Math.min(cbw / 600, cbh / 740);
+    const ox = cbx + (cbw - 600 * s) / 2, oy = cby + (cbh - 740 * s) / 2;
+    const R = 60 * s;
+    let fresh = this.form(formName, ft, T);
+    if (phase === 'flood') fresh = fresh.map((t) => [t[0], t[1], (t[2] || 0.6) * 1.8, 0, t[4], 0]);
+    if (this._curForm !== formName) {
+      if (this._curForm) {
+        this._prevForm = this._curForm; this._prevFt = this._curFt; this._blendT = T;
+        const STY = ['curve', 'vortex', 'gather', 'rain', 'scatter', 'wave'];
+        let pick = STY[Math.floor(Math.random() * STY.length)];
+        if (pick === this._style) pick = STY[(STY.indexOf(pick) + 1 + Math.floor(Math.random() * 5)) % STY.length];
+        this._style = pick;
+        this._bl = 2.2 + Math.random() * 1.3;
+        this._stagDir = Math.floor(Math.random() * 4);
+        this._spin = Math.random() < 0.5 ? 1 : -1;
+        this._prevPerm = this._perm ? this._perm.slice() : null;
+        const pairs = [];
+        for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) {
+          const b = this._blobs[i], tx = ox + fresh[j][0] * s, ty = oy + fresh[j][1] * s;
+          pairs.push([Math.hypot(b.x - tx, b.y - ty), i, j]);
+        }
+        pairs.sort((a, b) => a[0] - b[0]);
+        const perm = new Array(16).fill(-1), used = new Array(16).fill(false);
+        for (const [, i, j] of pairs) { if (perm[i] < 0 && !used[j]) { perm[i] = j; used[j] = true; } }
+        this._perm = perm;
+      } else { this._perm = [...Array(16).keys()]; }
+      this._curForm = formName;
+    }
+    this._curFt = ft;
+    const BL = this._bl || 2.6;
+    const bk = this._blendT != null ? (T - this._blendT) / BL : 1;
+    const old = bk < 1 && this._prevForm ? this.form(this._prevForm, this._prevFt + (T - this._blendT), T) : null;
+    const targets = [];
+    const blendE = [];
+    for (let i = 0; i < 16; i++) {
+      const nt = fresh[this._perm[i]];
+      if (!old) { targets.push(nt); blendE.push(1); continue; }
+      const ot = old[this._prevPerm ? this._prevPerm[i] : i];
+      const sd = this._stagDir || 0, smx = Math.min(Math.max((nt[0] + ot[0]) / 1200, 0), 1), smy = Math.min(Math.max((nt[1] + ot[1]) / 1480, 0), 1);
+      const stag = sd === 0 ? smx : sd === 1 ? 1 - smx : sd === 2 ? smy : Math.min(1, Math.hypot(smx - 0.5, smy - 0.5) * 1.8);
+      let e = Math.min(Math.max(bk * 1.6 - stag * 0.6, 0), 1);
+      e = e * e * e * (e * (6 * e - 15) + 10);
+      const arc = Math.sin(Math.PI * e);
+      const st = this._style || 'curve';
+      const swell = 1 + (st === 'gather' ? 0.55 : st === 'scatter' ? 0.05 : 0.28) * arc;
+      const ons = ot[3] || ot[2], nns = nt[3] || nt[2];
+      const mxp = (ot[0] + nt[0]) / 2, myp = (ot[1] + nt[1]) / 2;
+      let cx, cy;
+      if (st === 'vortex') { const a = Math.atan2(myp - 370, mxp - 300) + 1.5 * (this._spin || 1), r = Math.hypot(mxp - 300, myp - 370) * 0.8 + 60; cx = 300 + r * Math.cos(a); cy = 370 + r * Math.sin(a); }
+      else if (st === 'gather') { cx = 300 + Math.sin(i * 2.3) * 12; cy = 370 + Math.cos(i * 1.7) * 12; }
+      else if (st === 'rain') { cx = mxp + Math.sin(i * 1.9) * 30; cy = Math.min(myp + 240, 720); }
+      else if (st === 'scatter') { const dx = mxp - 300, dy = myp - 370, d = Math.hypot(dx, dy) || 1; cx = 300 + dx / d * (d + 230); cy = 370 + dy / d * (d + 230); }
+      else if (st === 'wave') { cx = mxp; cy = myp + Math.sin(mxp * 0.018 + bk * 6) * 190; }
+      else { const ddx = nt[0] - ot[0], ddy = nt[1] - ot[1], dd = Math.hypot(ddx, ddy) || 1, bend = Math.min(dd * 0.45, 120) * (i % 2 ? 1 : -1); cx = mxp - ddy / dd * bend; cy = myp + ddx / dd * bend; }
+      const u = 1 - e, b0 = u * u * u, b1 = 3 * u * u * e, b2 = 3 * u * e * e, b3 = e * e * e;
+      const fl = 12 * arc;
+      targets.push([b0 * ot[0] + (b1 + b2) * cx + b3 * nt[0] + Math.sin(T * 0.9 + i * 1.7) * fl, b0 * ot[1] + (b1 + b2) * cy + b3 * nt[1] + Math.cos(T * 0.8 + i * 2.1) * fl, (ot[2] + (nt[2] - ot[2]) * e) * swell, (ons + (nns - ons) * e) * swell, e < 0.5 ? ot[4] : nt[4], nt[5] && e >= 1 ? 1 : 0]);
+      blendE.push(e);
+    }
+    const blending = !!old;
+    const pal = this.pal();
+    const ptr = this._ptr;
+    const VAR = this.variant();
+    this._swayA = VAR === 'sculpt' ? Math.sin(T * 0.21) * 0.09 : 0;
+    this._swayS = VAR === 'glaze' ? 1 + 0.035 * Math.sin(T * 0.33) : 1;
+    if (VAR === 'glaze' && !this._swayA) this._swayA = 1e-6;
+    const tight = { connect: 1, phone: 1, card: 1, email: 1, name: 1, sunset: 1, lighthouse: 1, carrier: 1, signal: 1, vinyl: 1, surf: 1, route: 1, sphere3d: 1, cube3d: 1, knot: 1, tunnel: 1, brush: 1, drop: 1, burst: 1, ripple: 1, school: 1, hourglass: 1, grid: 1, rain: 1, bounce: 1, cradle: 1, heartbeat: 1, spiral: 1, infinity: 1, worm: 1, helix: 1, orbit: 1, bars: 1, wave: 1 };
+    const K = blending ? 22 : (tight[formName] ? 70 : 20), D = blending ? 8.5 : (tight[formName] ? 15 : 7.5);
+    for (let i = 0; i < 16; i++) {
+      const b = this._blobs[i], t = targets[i];
+      let lx0 = t[0], ly0 = t[1];
+      if (this._swayA) { const dx = lx0 - 300, dy = ly0 - 370, ca = Math.cos(this._swayA), sa = Math.sin(this._swayA); lx0 = 300 + (dx * ca - dy * sa) * this._swayS; ly0 = 370 + (dx * sa + dy * ca) * this._swayS; }
+      const tx = ox + lx0 * s, ty = oy + ly0 * s;
+      const tsx = t[2] * R, tsy = (t[3] || t[2]) * R;
+      if (!b.init) { b.x = tx; b.y = ty; b.s = 0; b.sy = 0; b.c = pal[t[4]].slice(); b.init = true; }
+      if (t[5] && Math.abs(ty - b.y) > 200 * s) { b.x = tx; b.y = ty; b.vx = 0; b.vy = 0; }
+      let fx = (tx - b.x) * K - b.vx * D, fy = (ty - b.y) * K - b.vy * D;
+      if (ptr && ptr.inside) {
+        const dx = b.x - ptr.x, dy = b.y - ptr.y, d = Math.hypot(dx, dy), rr = phone ? 90 : 140;
+        if (VAR === 'sculpt' && ptr.down) {
+          const gr = rr * 1.8;
+          if (d < gr) { const pull = (1 - d / gr); fx += (ptr.x - b.x) * 60 * pull - b.vx * 4 * pull; fy += (ptr.y - b.y) * 60 * pull - b.vy * 4 * pull; }
+        } else if (d < rr && d > 1) { const push = (rr - d) * 70; fx += dx / d * push; fy += dy / d * push; }
+      }
+      b.vx += fx * dt; b.vy += fy * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      b.vs += ((tsx - b.s) * 26 - b.vs * 7) * dt; b.s += b.vs * dt;
+      b.vsy += ((tsy - b.sy) * 26 - b.vsy * 7) * dt; b.sy += b.vsy * dt;
+      const v = Math.hypot(b.vx, b.vy), sp = Math.min(v / 1600, 0.5);
+      const stx = 1 + sp * Math.abs(b.vx) / (v + 1) - sp * 0.3;
+      const sty = 1 + sp * Math.abs(b.vy) / (v + 1) - sp * 0.3;
+      const tc = pal[t[4]];
+      for (let k = 0; k < 3; k++) b.c[k] += (tc[k] - b.c[k]) * Math.min(1, dt * 1.5);
+      this._B[i * 4] = b.x; this._B[i * 4 + 1] = b.y;
+      this._B[i * 4 + 2] = Math.max(0, b.s * stx); this._B[i * 4 + 3] = Math.max(0, b.sy * sty);
+      this._C[i * 3] = b.c[0]; this._C[i * 3 + 1] = b.c[1]; this._C[i * 3 + 2] = b.c[2];
+    }
+    const BGP = {
+      horizon: [[.5, 1.03, 1.1, .12, 4, 0], [.5, 1.1, 1.3, .17, 5, 0], [.8, .26, .15, .15, 2, 0], [.22, .93, .5, .07, 3, 0], [.86, .96, .4, .06, 3, 0]],
+      dunes: [[.12, 1.06, .45, .22, 3, 0], [.55, 1.09, .55, .2, 2, 0], [.96, 1.05, .4, .24, 3, 0], [.8, .2, .11, .11, 2, 0], [.4, .1, 0, 0, 3, 0]],
+      sky: [[.84, .2, .2, .2, 2, 0], [.64, .12, .3, .05, 3, 0], [.9, .3, .24, .045, 3, 0], [.5, 1.1, 1.0, .12, 4, 0], [.1, .1, 0, 0, 3, 0]],
+      vortex: [[.5, .5, .62, .62, 5, 1], [.5, .5, .36, .36, 3, 1], [.5, .5, .14, .14, 1, 1], [.1, .1, 0, 0, 3, 0], [.9, .9, 0, 0, 3, 0]],
+      arch: [[.5, .46, .5, .62, 6, 1], [.5, 1.06, 1.2, .1, 4, 0], [.5, .46, .3, .4, 3, 1], [.1, .1, 0, 0, 3, 0], [.9, .1, 0, 0, 3, 0]],
+      soft: [[.18, .86, .26, .18, 3, 0], [.86, .16, .22, .22, 2, 0], [.6, 1.05, .6, .1, 4, 0], [.05, .1, .12, .12, 6, 0], [.95, .8, .1, .1, 4, 0]]
+    };
+    const BGF = { connect: 'sky', phone: 'vortex', card: 'arch', email: 'sky', name: 'sky', sunset: 'horizon', lighthouse: 'horizon', aurora: 'sky', skyline: 'arch', gradcap: 'arch', carrier: 'horizon', surf: 'horizon', wave: 'horizon', school: 'horizon', jet: 'sky', route: 'sky', orbit: 'sky', rain: 'sky', heart: 'sky', face: 'sky', constellation: 'sky', landscape: 'dunes', tree: 'dunes', cairn: 'dunes', bounce: 'dunes', hourglass: 'dunes', signal: 'vortex', lock: 'vortex', vinyl: 'vortex', sphere3d: 'vortex', cube3d: 'vortex', tunnel: 'vortex', knot: 'vortex', spiral: 'vortex', ripple: 'vortex', shield: 'vortex', arches: 'arch', vase: 'arch', mobile: 'arch', bloom: 'arch', anchor: 'horizon' };
+    const WASH = { horizon: 4, dunes: 2, sky: 3, vortex: 1, arch: 6, soft: 3 };
+    const preset = phase === 'flood' || phase === 'rub' ? 'soft' : (BGF[formName] || 'soft');
+    const bgc = this._bgRGB || [0.906, 0.855, 0.773];
+    const night = (bgc[0] + bgc[1] + bgc[2]) < 1.2;
+    const mixc = (ci, k) => [0, 1, 2].map((j) => bgc[j] + (pal[ci][j] - bgc[j]) * k);
+    if (!this._bgs) this._bgs = BGP.soft.map(() => [W * 0.5, Hh * 0.5, 0, 0, bgc[0], bgc[1], bgc[2]]);
+    const gk = Math.min(1, dt * 0.9), mn = Math.min(cbw, cbh);
+    BGP[preset].forEach((g, i) => {
+      const tx = g[5] ? cbx + g[0] * cbw : g[0] * W, ty = g[5] ? cby + g[1] * cbh : g[1] * Hh;
+      const trx = g[5] ? g[2] * mn : g[2] * W, try_ = g[5] ? g[3] * mn : g[3] * Hh;
+      const col = mixc(g[4], night ? 0.3 : 0.6), o = this._bgs[i];
+      const tgt = [tx + Math.sin(T * 0.2 + i) * W * 0.01, ty + Math.cos(T * 0.17 + i) * Hh * 0.01, trx, try_, col[0], col[1], col[2]];
+      for (let k = 0; k < 7; k++) o[k] += (tgt[k] - o[k]) * gk;
+      this._G[i * 4] = o[0]; this._G[i * 4 + 1] = o[1]; this._G[i * 4 + 2] = o[2]; this._G[i * 4 + 3] = o[3];
+      this._GC[i * 3] = o[4]; this._GC[i * 3 + 1] = o[5]; this._GC[i * 3 + 2] = o[6];
+    });
+    const wc = mixc(WASH[preset], 0.5);
+    if (!this._wash) this._wash = [bgc[0], bgc[1], bgc[2], 0];
+    const wt = [wc[0], wc[1], wc[2], night ? 0.05 : 0.11];
+    for (let k = 0; k < 4; k++) this._wash[k] += (wt[k] - this._wash[k]) * Math.min(1, dt * 0.6);
+    const AMB = { horizon: [0.6, 0.4, 0, 1], dunes: [0.2, 0.6, 0, 0.3], sky: [1, 0.7, 0, 0], vortex: [0, 0.3, 1, 0], arch: [0.8, 0.5, 0, 0], soft: [0.3, 0.5, 0, 0] };
+    const ambT = AMB[preset];
+    if (!this._amb) this._amb = [0, 0, 0, 0, 0, 0, 0];
+    const fxOn = formName === 'lighthouse' && phase === 'after' ? 1 : 0, aurOn = formName === 'aurora' && phase === 'after' ? 1 : 0;
+    const at = [ambT[0], ambT[1], ambT[2], ambT[3], fxOn, aurOn];
+    for (let k = 0; k < 6; k++) this._amb[k] += (at[k] - this._amb[k]) * Math.min(1, dt * 0.8);
+    const lampX = ox + 300 * s, lampY = oy + 340 * s;
+    const isWord = (formName === 'email' || formName === 'name' || formName === 'connect') && phase === 'after';
+    const word = formName === 'name' ? 'Parker Black' : (formName === 'connect' ? 'Let\u2019s connect' : 'email@parker.black');
+    if (isWord && this._texWord !== word && (this._ta || 0) < 0.02) this.drawWord(word);
+    if (this._ta == null) { this._ta = 0; this._tp = 0; }
+    this._ta += ((isWord ? 1 : 0) - this._ta) * Math.min(1, dt * (isWord ? 2 : 1.4));
+    if (isWord && this._texWord === word) this._tp = Math.min(1.06, ft / 2.4); else if (!isWord && this._ta < 0.02) this._tp = 0;
+    const trW = Math.min(cbw * 0.98, W * 0.94);
+    const trX = Math.min(Math.max(cbx + cbw / 2 - trW / 2, W * 0.03), W * 0.97 - trW);
+    const trY = cby + cbh * 0.44 - trW / 16;
+    const ICONS = { card: [300, 370, 600, 6], phone: [300, 370, 600, 3], jet: [0, 370, 560, 3], anchor: [300, 380, 480, 5], heart: [300, 360, 420, 0], lighthouse: [300, 430, 560, 3], lock: [300, 400, 420, 2], tree: [300, 400, 520, 4], gradcap: [300, 380, 460, 1], shield: [300, 370, 440, 0], signal: [300, 380, 440, 6], skyline: [300, 420, 560, 3], vase: [300, 400, 480, 0], carrier: [300, 470, 600, 6] };
+    const ic = phase === 'after' || (msgs && phase === 'intro') ? ICONS[formName] : null;
+    if (ic && this._iconName !== formName && (this._ia || 0) < 0.03) this.drawIcon(formName);
+    this._ia = this._ia || 0;
+    this._ia += ((ic && this._iconName === formName ? 1 : 0) - this._ia) * Math.min(1, dt * (ic ? 1.6 : 2.2));
+    if (ic) {
+      let icx = ic[0], icy = ic[1];
+      if (formName === 'jet') { const k = Math.min(ft / 4.2, 1); icx = 270 - 260 + k * 520; icy = 370 - 30 * k + Math.sin(T * 3) * 6; }
+      this._ir = [ox + icx * s, oy + icy * s, ic[2] * s];
+      this._icc = pal[ic[3]];
+    }
+    let sw = 0, av = [0, 0, 0];
+    this._blobs.forEach((b) => { const w = Math.max(0, b.s); sw += w; for (let k = 0; k < 3; k++) av[k] += b.c[k] * w; });
+    if (sw > 0) { av = av.map((v) => v / sw); const wm = night ? 0.25 : 0.45; for (let k = 0; k < 3; k++) this._wash[k] += ((bgc[k] + (av[k] - bgc[k]) * wm) - this._wash[k]) * Math.min(1, dt * 0.5); this._wash[3] += ((night ? 0.08 : 0.16) - this._wash[3]) * Math.min(1, dt * 0.5); }
+    const lr = phone ? 27 : (lcls === 'tabletP' || lcls === 'square' ? 34 : 38);
+    let lt;
+    if (ptr && ptr.inside) lt = [ptr.x, ptr.y];
+    else lt = [cbx + cbw * (0.5 + 0.28 * Math.sin(T * 0.37)), cby + cbh * (0.5 + 0.3 * Math.sin(T * 0.23 + 1.2))];
+    if (!this._lens) this._lens = lt.slice();
+    const lk = Math.min(1, dt * (ptr && ptr.inside ? 12 : 1.5));
+    this._lens[0] += (lt[0] - this._lens[0]) * lk;
+    this._lens[1] += (lt[1] - this._lens[1]) * lk;
+    const lensVis = phase === 'flood' || phase === 'rub' || (msgs && phase === 'after') ? 0 : 1;
+    this._lensA = (this._lensA ?? 0) + (lensVis - (this._lensA ?? 0)) * Math.min(1, dt * 3);
+    gl.viewport(0, 0, pw, ph);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const u = this._u;
+    gl.uniform2f(u.res, pw, ph);
+    gl.uniform1f(u.time, T);
+    gl.uniform1f(u.dpr, dpr);
+    gl.uniform4fv(u.b, this._B);
+    gl.uniform3fv(u.c, this._C);
+    gl.uniform1f(u.flood, flood);
+    gl.uniform1f(u.reveal, reveal);
+    gl.uniform3f(u.floodC, 0.84, 0.55, 0.40);
+    gl.uniform4f(u.lens, this._lens[0], this._lens[1], lr, this._lensA);
+    const bg = this._bgRGB || [0.906, 0.855, 0.773];
+    gl.uniform3f(u.bgc, bg[0], bg[1], bg[2]);
+    gl.uniform4fv(u.g, this._G);
+    gl.uniform3fv(u.gc, this._GC);
+    gl.uniform4f(u.wash, this._wash[0], this._wash[1], this._wash[2], this._wash[3]);
+    {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      for (let i = 0; i < 16; i++) {
+        const rr = Math.max(this._B[i * 4 + 2], this._B[i * 4 + 3]) * 2.1;
+        if (rr < 0.5) continue;
+        x0 = Math.min(x0, this._B[i * 4] - rr); x1 = Math.max(x1, this._B[i * 4] + rr);
+        y0 = Math.min(y0, this._B[i * 4 + 1] - rr); y1 = Math.max(y1, this._B[i * 4 + 1] + rr);
+      }
+      if (flood > 0.001 || x0 > x1) { x0 = -1e5; y0 = -1e5; x1 = 1e5; y1 = 1e5; }
+      gl.uniform4f(u.bb, x0, y0, x1, y1);
+    }
+    gl.uniform4f(u.amb, this._amb[0], this._amb[1], this._amb[2], this._amb[3]);
+    if (VAR === 'glaze') { const la = T * 0.12; gl.uniform3f(u.ld, Math.cos(la) * 0.6, -0.45 + Math.sin(la) * 0.3, 0.72); }
+    else gl.uniform3f(u.ld, -0.45, -0.55, 0.75);
+    gl.uniform4f(u.vf, VAR === 'glaze' ? 1 : 0, VAR === 'glaze' ? 1 : (VAR === 'sculpt' ? 0.5 : 0), 0, 0);
+    const rp = this._rip;
+    const rage = rp ? (T - rp.t) / 1.8 : 1;
+    gl.uniform4f(u.rip, rp ? rp.x : -9999, rp ? rp.y : -9999, Math.min(1, Math.max(0, rage)), rp && rage < 1 && VAR === 'sculpt' ? 1 : 0);
+    let parT = [0, 0];
+    if (VAR === 'glaze' && ptr && ptr.inside) parT = [(ptr.x - W / 2) * 0.05, (ptr.y - Hh / 2) * 0.05];
+    this._par = this._par || [0, 0];
+    for (let k = 0; k < 2; k++) this._par[k] += (parT[k] - this._par[k]) * Math.min(1, dt * 2);
+    gl.uniform2f(u.par, this._par[0], this._par[1]);
+    gl.uniform4f(u.fx, lampX, lampY, T * 1.1, this._amb[4]);
+    gl.uniform1f(u.aur, this._amb[5]);
+    gl.uniform2f(u.cen, cbx + cbw / 2, cby + cbh / 2);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this._tex);
+    gl.uniform1i(u.tex, 0);
+    gl.uniform4f(u.tr, trX, trY, trW, trW / 8);
+    gl.uniform2f(u.ta, this._ta, this._tp);
+    gl.uniform3f(u.textc, 0.86, 0.53, 0.37);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this._itex);
+    gl.uniform1i(u.icon, 1);
+    gl.activeTexture(gl.TEXTURE0);
+    const ir = this._ir || [0, 0, 1];
+    gl.uniform4f(u.ir, ir[0], ir[1], ir[2], 0);
+    gl.uniform1f(u.ia, this._ia);
+    const icc = this._icc || [0.8, 0.5, 0.35];
+    gl.uniform3f(u.iconc, icc[0], icc[1], icc[2]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  chatNow() {
+    const d = new Date();
+    return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+  }
+  later(fn, ms) { this._timers = this._timers || []; this._timers.push(setTimeout(fn, ms)); }
+  addMsg(m) { this.setState({ msgs: (this.state.msgs || []).concat([Object.assign({ t: this.chatNow() }, m)]) }); }
+  chatIntro() {
+    this.setState({ chatStamp: 'Today ' + this.chatNow(), msgs: [], chatStage: 1 });
+    const lines = ['Hey, I’m Parker.', 'Thanks for stopping by my corner of the internet.', 'Hiring, collaborating, or just saying hi? Text me here.'];
+    let at = 700;
+    lines.forEach((txt, i) => {
+      this.later(() => this.setState({ typing: true }), at);
+      at += 900 + txt.length * 14;
+      this.later(() => { this.setState({ typing: false }); this.addMsg({ from: 'them', text: txt }); if (i === lines.length - 1) this.setState({ chatStage: 2 }); }, at);
+      at += 350;
+    });
+  }
+  chatSend(text) {
+    text = (text || '').trim();
+    if (!text) return;
+    this.addMsg({ from: 'me', text });
+    this.setState({ draft: '', receipt: 'Delivered' });
+    const stage = this.state.chatStage || 2;
+    let reply;
+    if (stage <= 2) { reply = [{ text: 'Love that. What’s your name, and the best email to reach you back?' }]; this.setState({ chatStage: 3 }); }
+    else if (stage === 3) { reply = [{ text: 'Thanks! One tap and this whole chat lands in my inbox:' }, { kind: 'link' }]; this.setState({ chatStage: 4 }); }
+    else reply = [{ text: 'Added. It’ll be in the email when you tap send.' }];
+    this.later(() => this.setState({ receipt: 'Read ' + this.chatNow(), typing: true }), 900);
+    let at = 1900;
+    reply.forEach((r, i) => {
+      this.later(() => { this.setState({ typing: i < reply.length - 1 }); this.addMsg(Object.assign({ from: 'them' }, r)); }, at);
+      at += 700;
+    });
+  }
+  componentDidUpdate() {
+    const el = this._thread;
+    if (el && this._lastCount !== (this.state.msgs || []).length + (this.state.typing ? 1 : 0)) {
+      this._lastCount = (this.state.msgs || []).length + (this.state.typing ? 1 : 0);
+      try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; }
+    }
+  }
+  profileVals(phase) {
+    const on = this.mode() === 'profile';
+    const cls = this.cls(), small = cls === 'phone' || cls === 'phoneL';
+    const bgr = this._bgRGB || [0.906, 0.855, 0.773];
+    const night = bgr[0] + bgr[1] + bgr[2] < 1.2;
+    const rgba = (c, a) => 'rgba(' + c.map((v) => Math.round(v * 255)).join(',') + ',' + a + ')';
+    const tab = this.state.ptab || 'about';
+    const TABS = [['about', 'About'], ['experience', 'Experience'], ['education', 'Education'], ['skills', 'Skills']];
+    return {
+      isProfile: on,
+      profOn: on && phase === 'after' ? 'is-on' : '',
+      profW: small ? '100%' : 'min(560px, 92vw)',
+      profH: small ? '100%' : 'min(840px, 92vh)',
+      profR: small ? '0px' : '36px',
+      profBg: night ? 'rgba(46,35,29,0.8)' : rgba(bgr, 0.8),
+      profShadow: small ? 'none' : 'inset 0 1.5px 0 rgba(255,255,255,0.8), inset 0 0 0 1px rgba(255,255,255,0.35), 0 40px 80px rgba(60,35,15,0.3)',
+      profTop: small ? 'calc(env(safe-area-inset-top, 0px) + 0px)' : '0px',
+      ptabs: TABS.map(([id, label]) => ({
+        label, sel: id === tab ? 'true' : 'false',
+        pick: () => this.setState({ ptab: id }),
+        bg: id === tab ? 'radial-gradient(circle at 30% 25%, #D98159 0%, #B4552F 72%)' : 'transparent',
+        fg: id === tab ? '#FFF8EE' : (night ? '#F3E6D3' : '#2A2018'),
+        sh: id === tab ? 'inset -2px -3px 6px rgba(70,25,8,0.28), inset 2px 3px 5px rgba(255,220,200,0.45)' : 'none'
+      })),
+      tabAbout: tab === 'about', tabExp: tab === 'experience', tabEdu: tab === 'education', tabSkills: tab === 'skills',
+      cardBg: night ? 'rgba(255,240,225,0.07)' : 'rgba(255,255,255,0.4)',
+      tabPad: small ? '9px' : '14px', tabFont: small ? '13px' : '14px'
+    };
+  }
+  chatVals(phase) {
+    const on = this.mode() === 'messages';
+    const cls = this.cls(), small = cls === 'phone' || cls === 'phoneL';
+    const bgr = this._bgRGB || [0.906, 0.855, 0.773];
+    const night = bgr[0] + bgr[1] + bgr[2] < 1.2;
+    const rgba = (c, a) => 'rgba(' + c.map((v) => Math.round(v * 255)).join(',') + ',' + a + ')';
+    const lift = (k) => bgr.map((v) => Math.min(1, v + (1 - v) * k));
+    const themBg = night ? 'rgba(255,240,225,0.12)' : rgba(lift(0.7), 0.92);
+    const raw = this.state.msgs || [];
+    const mine = raw.filter((m) => m.from === 'me').map((m) => m.text);
+    const href = 'mailto:email@parker.black?subject=' + encodeURIComponent('Hello from parker.black') + '&body=' + encodeURIComponent(mine.join('\n\n') + '\n\n— sent from the chat on parker.black');
+    let lastMe = -1;
+    raw.forEach((m, i) => { if (m.from === 'me') lastMe = i; });
+    const list = raw.map((m, i) => {
+      const me = m.from === 'me', prev = raw[i - 1], next = raw[i + 1];
+      const tail = !next || next.from !== m.from;
+      return {
+        align: me ? 'flex-end' : 'flex-start',
+        gapTop: prev && prev.from !== m.from ? '10px' : '0px',
+        isText: m.kind !== 'link', isLink: m.kind === 'link',
+        text: m.kind === 'link' ? 'Send to email@parker.black ↗' : m.text,
+        href,
+        bg: me ? 'linear-gradient(180deg, #C8693F, #A84E2B)' : themBg,
+        fg: me ? '#FFF8EE' : (night ? '#F3E6D3' : '#2A2018'),
+        sh: me ? 'inset 0 1px 0 rgba(255,220,200,0.45), 0 2px 6px rgba(110,50,20,0.18)' : 'inset 0 1px 0 rgba(255,255,255,0.7), 0 2px 6px rgba(70,40,20,0.08)',
+        radius: me ? (tail ? '20px 20px 6px 20px' : '20px') : (tail ? '20px 20px 20px 6px' : '20px'),
+        hasReceipt: i === lastMe,
+        receipt: this.state.receipt || 'Delivered'
+      };
+    });
+    const QUICK = ['I’m hiring', 'Let’s collaborate', 'Just saying hi'];
+    return {
+      isMsgs: on,
+      chatOn: on && phase === 'after' ? 'is-on' : '',
+      msgsList: list,
+      typing: !!this.state.typing,
+      themBg,
+      chatStamp: this.state.chatStamp || '',
+      showQuick: (this.state.chatStage || 0) === 2,
+      quick: QUICK.map((q) => ({ label: q, pick: () => this.chatSend(q) })),
+      draft: this.state.draft || '',
+      sendOp: (this.state.draft || '').trim() ? 1 : 0.45,
+      chatW: small ? '100%' : '390px',
+      chatH: small ? '100%' : 'min(820px, 90vh)',
+      chatR: small ? '0px' : '48px',
+      chatBg: night ? 'rgba(46,35,29,0.74)' : rgba(bgr, 0.72),
+      chatHeadBg: night ? 'rgba(46,35,29,0.5)' : 'linear-gradient(180deg, rgba(255,255,255,0.42), ' + rgba(bgr, 0.35) + ')',
+      chatShadow: small ? 'none' : 'inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 10px #C98A63, 0 0 0 11px rgba(70,35,15,0.35), inset 0 0 0 1px rgba(255,255,255,0.35), 0 40px 80px rgba(60,35,15,0.32)',
+      chatHeadPad: small ? 'calc(env(safe-area-inset-top, 0px) + 14px)' : '26px',
+      chatBottomPad: small ? 'calc(env(safe-area-inset-bottom, 0px) + 10px)' : '14px',
+      inputBg: night ? 'rgba(255,240,225,0.08)' : 'rgba(255,255,255,0.55)',
+      setThread: (el) => { this._thread = el; },
+      onDraft: (e) => this.setState({ draft: e.target.value.slice(0, 600) }),
+      onSend: (e) => { if (e && e.preventDefault) e.preventDefault(); this.chatSend(this.state.draft); }
+    };
+  }
+  layoutVals(phase) {
+    const cls = this.cls(), sg = this.seg();
+    const vw = this.state.vw ?? 1440, vh = this.state.vh ?? 900;
+    const D = {
+      desktop: { introLeft: '6%', introTop: '14%', introRight: 'auto', introMax: '620px', h1Size: 'clamp(64px, 7.4vw, 116px)', subSize: '18px', resLeft: '6%', resTop: 'clamp(40px, 10vh, 100px)', resWidth: '44%', panel: false, compact: false, h2Size: 'clamp(40px, min(4.6vw, 7.5vh), 72px)', goalSize: 'clamp(18px, 2.7vh, 24px)', titleSize: '18px', gap: 'clamp(14px, 3.4vh, 32px)', rowGap: 'clamp(8px, 1.9vh, 18px)', galLeft: '6%', galRight: '6%', galH1: 'clamp(48px, 5vw, 84px)' },
+      tabletL: { introLeft: '5%', introTop: '12%', introRight: 'auto', introMax: '520px', h1Size: 'clamp(56px, 7vw, 96px)', subSize: '17px', resLeft: '5%', resTop: 'clamp(32px, 8vh, 80px)', resWidth: '46%', panel: false, compact: false, h2Size: 'clamp(40px, min(4.6vw, 7vh), 64px)', goalSize: 'clamp(17px, 2.6vh, 22px)', titleSize: '17px', gap: 'clamp(12px, 3vh, 26px)', rowGap: 'clamp(8px, 1.6vh, 14px)', galLeft: '5%', galRight: '5%', galH1: 'clamp(44px, 5.5vw, 72px)' },
+      square: { introLeft: '7%', introTop: '7%', introRight: '7%', introMax: '560px', h1Size: 'clamp(52px, 8vw, 92px)', subSize: '18px', resLeft: '5%', resTop: '5%', resWidth: '62%', panel: true, compact: false, h2Size: 'clamp(40px, 5.5vw, 60px)', goalSize: '20px', titleSize: '17px', gap: '20px', rowGap: '12px', galLeft: '6%', galRight: '6%', galH1: 'clamp(44px, 7vw, 72px)' },
+      tabletP: { introLeft: '8%', introTop: '7%', introRight: '8%', introMax: '640px', h1Size: 'clamp(64px, 10vw, 104px)', subSize: '20px', resLeft: '6%', resTop: '4%', resWidth: '88%', panel: true, compact: false, h2Size: 'clamp(48px, 7vw, 72px)', goalSize: '24px', titleSize: '19px', gap: '24px', rowGap: '14px', galLeft: '7%', galRight: '7%', galH1: 'clamp(52px, 9vw, 84px)' },
+      phone: { introLeft: '7%', introTop: '7%', introRight: '7%', introMax: '620px', h1Size: 'clamp(42px, 14vw, 66px)', subSize: '16px', resLeft: '4%', resTop: '4%', resWidth: '92%', panel: true, compact: vh < 700, h2Size: vh < 700 ? '34px' : '40px', goalSize: vh < 700 ? '17px' : '19px', titleSize: '16px', gap: vh < 700 ? '12px' : '18px', rowGap: vh < 700 ? '8px' : '12px', galLeft: '7%', galRight: '7%', galH1: 'clamp(40px, 12vw, 56px)' },
+      phoneL: { introLeft: '5%', introTop: '8%', introRight: '52%', introMax: 'none', h1Size: 'clamp(34px, 6.5vw, 52px)', subSize: '15px', resLeft: '3%', resTop: '4%', resWidth: '50%', panel: true, compact: true, h2Size: '30px', goalSize: '15px', titleSize: '14px', gap: '10px', rowGap: '6px', galLeft: '5%', galRight: '5%', galH1: 'clamp(32px, 6vw, 48px)' }
+    };
+    let L = Object.assign({}, D[cls] || D.desktop);
+    if (cls === 'dualV' && sg) {
+      const left = (sg.at / vw) * 100, rightOff = 100 - left + 3;
+      L = Object.assign({}, D.desktop, { introLeft: '5%', introTop: '10%', introRight: rightOff + '%', introMax: 'none', h1Size: 'clamp(40px, 6vw, 84px)', subSize: '16px', resLeft: '4%', resTop: '6%', resWidth: (left - 8) + '%', panel: false, compact: vh < 600, h2Size: 'clamp(34px, 4vw, 56px)', goalSize: '18px', titleSize: '16px', gap: '16px', rowGap: '10px', galLeft: '5%', galRight: rightOff + '%', galH1: 'clamp(40px, 5vw, 64px)' });
+    }
+    if (cls === 'dualH' && sg) {
+      const top = ((sg.at + sg.w) / vh) * 100 + 3;
+      L = Object.assign({}, D.desktop, { introLeft: '6%', introTop: top + '%', introRight: '6%', introMax: 'none', h1Size: 'clamp(40px, 6vw, 80px)', subSize: '16px', resLeft: '5%', resTop: top + '%', resWidth: '90%', panel: false, compact: true, h2Size: '36px', goalSize: '17px', titleSize: '15px', gap: '12px', rowGap: '8px', galLeft: '6%', galRight: '6%', galH1: 'clamp(40px, 5vw, 64px)' });
+    }
+    const bgr = this._bgRGB || [0.906, 0.855, 0.773];
+    const sheet = cls === 'phone' && this.mode() === 'portfolio';
+    const snaps = { full: vh * 0.07, peek: vh * 0.5, min: vh - (vh < 700 ? 118 : 132) };
+    const sheetTopPx = this.state.sheetDrag != null ? this.state.sheetDrag : snaps[this.state.sheet || 'peek'];
+    this._sheetTopPx = sheet && phase === 'after' ? sheetTopPx : null;
+    this._snaps = snaps;
+    const night = bgr[0] + bgr[1] + bgr[2] < 1.2;
+    const rgba = (c, a) => 'rgba(' + c.map((v) => Math.round(v * 255)).join(',') + ',' + a + ')';
+    const lift = (k) => bgr.map((v) => Math.min(1, v + (1 - v) * k));
+    const sink = (k) => bgr.map((v) => v * (1 - k));
+    const tileBg = night ? 'radial-gradient(120% 140% at 20% 10%, ' + rgba(lift(0.12), 0.75) + ', ' + rgba(sink(0.05), 0.6) + ')' : 'radial-gradient(120% 140% at 20% 10%, ' + rgba(lift(0.55), 0.8) + ', ' + rgba(bgr, 0.55) + ' 60%, ' + rgba(sink(0.12), 0.45) + ')';
+    return {
+      layCls: sheet ? 'pb-L-phone' : '',
+      tileBg, tileSh: night ? 'rgba(0,0,0,0.28)' : 'rgba(120,70,40,0.16)', tileHi: night ? 'rgba(255,240,220,0.12)' : 'rgba(255,255,255,0.65)',
+      handleOn: sheet,
+      handleLabel: (this.state.sheet || 'peek') === 'full' ? 'Lower the résumé' : 'Raise the résumé',
+      sheetTouch: sheet ? 'none' : 'auto',
+      sheetTr: this.state.sheetDrag != null ? '0s' : '.65s cubic-bezier(.2,.9,.25,1.08)',
+      panelRadius: sheet ? '30px' : '28px',
+      resPE: sheet && phase === 'after' ? 'auto' : 'none',
+      padX: L.introLeft, introTop: L.introTop, introRight: L.introRight, introMax: L.introMax, h1Size: L.h1Size, subSize: L.subSize,
+      resLeft: sheet ? '3%' : L.resLeft, resTop: sheet && phase === 'after' ? Math.round(sheetTopPx) + 'px' : L.resTop, resWidth: sheet ? '94%' : L.resWidth, resW: L.resWidth,
+      resZ: L.panel && phase === 'after' ? 4 : 2,
+      panelBg: L.panel ? (sheet ? 'linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.05) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.12)), ' : '') + 'rgba(' + bgr.map((v) => Math.round(v * 255)).join(',') + ',' + (sheet ? 0.3 : 0.5) + ')' : 'transparent',
+      panelBlur: L.panel ? (sheet ? 'blur(14px) saturate(175%)' : 'blur(22px) saturate(160%)') : 'none',
+      panelBorder: L.panel ? '1px solid rgba(255,255,255,0.55)' : '0',
+      panelShadow: L.panel ? (sheet ? 'inset 0 1.5px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.35), inset 1px 0 0 rgba(255,255,255,0.4), inset -1px 0 0 rgba(255,255,255,0.25), 0 -8px 30px rgba(60,35,15,0.12), 0 20px 50px rgba(60,35,15,0.2)' : 'inset 0 1px 0 rgba(255,255,255,0.7), 0 20px 50px rgba(60,35,15,0.18)') : 'none',
+      panelPad: L.panel ? (sheet ? '6px 16px 20px' : (L.compact ? '14px 16px' : '22px 20px')) : '0',
+      detailDisp: L.compact && !sheet ? 'none' : 'block',
+      minH: cls === 'phoneL' || cls === 'dualH' ? '0px' : '560px',
+      rowMax: cls === 'tabletP' || cls === 'square' ? 'none' : '520px',
+      h2Size: L.h2Size, goalSize: L.goalSize, titleSize: L.titleSize, gap: L.gap, rowGap: L.rowGap,
+      galLeft: L.galLeft, galRight: L.galRight, galH1: L.galH1,
+      hingeOn: !!(sg && (this.props.fold === 'vertical' || this.props.fold === 'horizontal' || this.props.layout === 'dual-screen')),
+      hingeStyle: sg ? (sg.dir === 'v' ? 'left: ' + sg.at + 'px; top: 0; width: ' + sg.w + 'px; height: 100%' : 'top: ' + sg.at + 'px; left: 0; height: ' + sg.w + 'px; width: 100%') : 'display: none'
+    };
+  }
+  renderVals() {
+    const motion = this.props.motion ?? true;
+    const phone = this.isPhone();
+    const phase = this.state.phase || 'intro';
+    const gallery = this.mode() === 'gallery';
+    const TITLES = { connect: 'Let\u2019s connect', phone: 'Text me', card: 'Profile', email: 'Write to me', name: 'Parker Black', sunset: 'Sunset', lighthouse: 'Lighthouse', aurora: 'Aurora', skyline: 'Old town', gradcap: 'Studying', carrier: 'Flight deck', signal: 'Dispatch', lock: 'Encrypted', vinyl: 'Vinyl', surf: 'Surf', arches: 'Arcades', route: 'Route', heart: 'Heart', tree: 'Tree', face: 'Hello', sphere3d: 'Sphere', cube3d: 'Cube', tunnel: 'Tunnel', knot: 'Knot', brush: 'Brushstroke', mobile: 'Mobile', burst: 'Burst', orbit: 'Orbit', ripple: 'Ripple', wave: 'Swell', vase: "Potter's wheel", shield: 'Shield', anchor: 'Anchor', school: 'School', cairn: 'Cairn', bounce: 'Bounce', helix: 'Helix', bloom: 'Bloom', grid: 'Pulse', spiral: 'Spiral', constellation: 'Constellation', bars: 'Sound', heartbeat: 'Heartbeat', hourglass: 'Hourglass', lava: 'Lava', infinity: 'Infinity', worm: 'Worm', cradle: 'Cradle', rain: 'Rain', landscape: 'Landscape', jet: 'Flight', initials: 'Monogram', liquid: 'Liquid' };
+    const toneIn = this.props.tone || 'auto';
+    const h = this.state.hour ?? 10;
+    const auto = h >= 6 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'afternoon' : h >= 17 && h < 21 ? 'evening' : 'night';
+    const tone = toneIn === 'auto' ? auto : toneIn;
+    const tones = {
+      morning: { bg: '#E7DAC5', ink: '#2A2018', muted: '#5A4636', accent: '#9A4527', rule: 'rgba(42,32,24,0.22)' },
+      afternoon: { bg: '#E2CBA8', ink: '#2A2018', muted: '#53402F', accent: '#8E3F22', rule: 'rgba(42,32,24,0.22)' },
+      evening: { bg: '#CD9874', ink: '#24150D', muted: '#3E2618', accent: '#6E2A12', rule: 'rgba(36,21,13,0.25)' },
+      night: { bg: '#2E231D', ink: '#F3E6D3', muted: '#D4C0A6', accent: '#E9B07A', rule: 'rgba(243,230,211,0.22)' }
+    };
+    const c = tones[tone] || tones.morning;
+    this._bgRGB = [1, 3, 5].map((k) => parseInt(c.bg.slice(k, k + 2), 16) / 255);
+    const forName = (this.state.urlFor || this.props.forName || '').trim();
+    const lensIn = this.state.urlLens || this.props.lens || 'general';
+    const subs = {
+      general: 'Cybersecurity in the making, built on U.S. Navy aviation operations and emergency dispatch.',
+      security: 'Studying business cybersecurity and aiming at aviation security compliance, with the discipline of high-tempo Navy operations.',
+      aviation: 'Years on a working flight deck, now pointed at aviation cybersecurity compliance.',
+      web: 'I build small, careful web tools: trip globes, support desks, planners. Studying cybersecurity alongside.'
+    };
+    const track = (cx, cy) => { const dn = !!(this._ptr && this._ptr.down); this._ptr = { x: cx, y: cy, inside: true, down: dn }; };
+    return {
+      motionClass: motion ? 'pb-anim' : 'pb-still',
+      bg: c.bg, ink: c.ink, muted: c.muted, accent: c.accent, rule: c.rule,
+      eyebrow: forName ? 'Hello, ' + forName : 'parker.black',
+      sub: subs[lensIn] || subs.general,
+      introOn: !gallery && this.mode() === 'portfolio' && phase === 'intro' ? 'is-on' : '',
+      resOn: !gallery && this.mode() === 'portfolio' && (phase === 'after' || phase === 'rub') ? 'is-on' : '',
+      galOn: gallery ? 'is-on' : '',
+      ...this.chatVals(phase),
+      ...this.profileVals(phase),
+      stageLabel: this.mode() === 'messages' || this.mode() === 'profile' ? 'Splash the clay' : gallery ? 'Next clay form' : (phase === 'intro' ? 'Skip to the résumé' : 'Splash the clay'),
+      isGallery: gallery,
+      gNum: String((this.state.gIdx ?? 0) + 1).padStart(2, '0'),
+      gTotal: String(this.state.gCount ?? 27).padStart(2, '0'),
+      gTitle: TITLES[this.state.gName || 'burst'] || '',
+      ...this.layoutVals(phase),
+
+      setCanvas: (el) => { this._cv = el; },
+      onMove: (e) => {
+        if (!motion) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        track(e.clientX - r.left, e.clientY - r.top);
+      },
+      onTouch: (e) => {
+        if (!motion || !e.touches || !e.touches[0]) return;
+        clearTimeout(this._te);
+        const r = e.currentTarget.getBoundingClientRect();
+        track(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+      },
+      onTouchEnd: () => { if (this._ptr) this._ptr.down = false; this._pressDur = Date.now() - (this._downAt || 0); clearTimeout(this._te); this._te = setTimeout(() => { this._ptr = null; }, 1000); },
+      onDown: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        this._ptr = { x: e.clientX - r.left, y: e.clientY - r.top, inside: true, down: true };
+        this._downAt = Date.now();
+        if (this.variant() === 'sculpt') this._rip = { x: this._ptr.x, y: this._ptr.y, t: this._T || 0 };
+      },
+      onUp: () => { if (this._ptr) this._ptr.down = false; this._pressDur = Date.now() - (this._downAt || 0); },
+      onTouchDown: (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        clearTimeout(this._te);
+        const r = e.currentTarget.getBoundingClientRect();
+        this._ptr = { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top, inside: true, down: true };
+        this._downAt = Date.now();
+        if (this.variant() === 'sculpt') this._rip = { x: this._ptr.x, y: this._ptr.y, t: this._T || 0 };
+      },
+      onLeave: () => { this._ptr = null; },
+      sheetDown: (e) => {
+        if (!this._sheetTopPx && this._sheetTopPx !== 0) return;
+        this._sd = { y: e.clientY, top: this._sheetTopPx, t: Date.now(), moved: false, id: e.pointerId, el: e.currentTarget };
+      },
+      sheetMove: (e) => {
+        const d = this._sd;
+        if (!d) return;
+        const dy = e.clientY - d.y;
+        if (!d.moved && Math.abs(dy) < 6) return;
+        if (!d.moved) { d.moved = true; try { d.el.setPointerCapture(d.id); } catch (err) {} }
+        const sn = this._snaps || { full: 0, min: 9999 };
+        let top = d.top + dy;
+        if (top < sn.full) top = sn.full - (sn.full - top) * 0.3;
+        if (top > sn.min) top = sn.min + (top - sn.min) * 0.3;
+        this._lastDy = dy; this._lastT = Date.now();
+        this.setState({ sheetDrag: top });
+      },
+      sheetUp: () => {
+        const d = this._sd; this._sd = null;
+        if (!d || !d.moved) return;
+        const sn = this._snaps, top = this.state.sheetDrag ?? d.top;
+        const vel = (this._lastDy || 0) / Math.max(1, Date.now() - d.t) * 1000;
+        let pick = 'peek', best = 1e9;
+        Object.keys(sn).forEach((k) => { const dd = Math.abs(sn[k] - (top + vel * 0.12)); if (dd < best) { best = dd; pick = k; } });
+        this.setState({ sheet: pick, sheetDrag: null });
+      },
+      toggleSheet: () => {
+        const cur = this.state.sheet || 'peek';
+        this.setState({ sheet: cur === 'full' ? 'peek' : (cur === 'peek' ? 'full' : 'peek'), sheetDrag: null });
+      },
+      onStage: () => {
+        if (this.variant() === 'sculpt' && (this._pressDur || 0) > 260) return;
+        if (this.mode() === 'gallery') { this._gNext = true; return; }
+        const el = (performance.now() - (this._t0 || 0)) / 1000;
+        if (el < 10 && this._t0) { this._t0 = performance.now() - 10000; return; }
+        if (!this._blobs) return;
+        const p = this._ptr || { x: (this._cv ? this._cv.clientWidth : 1000) * 0.74, y: (this._cv ? this._cv.clientHeight : 800) * 0.5 };
+        this._blobs.forEach((b) => {
+          const dx = b.x - p.x, dy = b.y - p.y, d = Math.hypot(dx, dy) || 1;
+          const k = 900 + Math.random() * 1300;
+          b.vx += dx / d * k + (Math.random() - 0.5) * 500;
+          b.vy += dy / d * k + (Math.random() - 0.5) * 500;
+          b.vs -= 120;
+        });
+      }
+    };
+  }
+}
+render(h(Component, {"layout": "auto", "fold": "auto", "mode": "gallery", "variant": "saved", "tone": "auto", "motion": true, "forName": "", "lens": "general"}), document.getElementById('app'));
+</script>
+<script>
+/* privacy-friendly visit counter (no cookies; honours Do Not Track / GPC) → parker.black control room */
+(function(){try{if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true||location.protocol!=="https:")return;
+var L="https://live.parker.black/v1/ev",q=[],t0=Date.now(),sent=0,seen={};function post(o){try{fetch(L,{method:"POST",body:JSON.stringify(o),keepalive:true,credentials:"omit",headers:{"Content-Type":"text/plain"}}).catch(function(){})}catch(e){}}
+var ref="";try{ref=document.referrer?new URL(document.referrer).host:""}catch(e){}var u=new URLSearchParams(location.search);
+var li=/linkedin\.com|lnkd\.in/.test(ref)||/^\/linkedin/.test(location.pathname)||/linkedin/i.test(u.get("utm_source")||"")?1:0;
+setTimeout(function(){post({pv:1,p:location.pathname,r:ref,l:(navigator.language||"").slice(0,5),sc:Math.round(screen.width/10)*10+"x"+Math.round(screen.height/10)*10,li:li,u:u.get("utm_source")||u.get("ref")||""})},800);
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;var n;try{var x=new URL(a.href,location.href);n=/linkedin\.com/.test(x.host)?"cta:linkedin":x.protocol==="mailto:"?"cta:email":x.host===location.host?"link:"+x.pathname:"out:"+x.host}catch(e){return}if(seen[n])return;seen[n]=1;q.push(n);if(q.length>=6){post({ev:q.splice(0,12)})}},true);
+function leave(){if(sent)return;sent=1;var s=(Date.now()-t0)/1000;post({ev:q.splice(0,12),dur:s<10?"0-10s":s<30?"10-30s":s<120?"30s-2m":s<300?"2-5m":"5m+"})}
+addEventListener("pagehide",leave);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")leave()})}catch(e){}})();
+</script>
+</body>
+</html>
